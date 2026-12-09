@@ -1,0 +1,337 @@
+{
+  "id": "kitchenette",
+  "name": "מטבחון",
+  "family": "cabinet",
+  "codePrefix": "MCM",
+  "subtitle": "מטבחון משרדי לפי מטר רץ: ארונות תחתונים עם משטח, ואפשרות לארון עליון עם קלפה באורך שתבחרו, משטח שיש, כיור וברז.",
+  "note": "הגוונים במסך להמחשה. נשמח לשלוח דוגמאות פיזיות של הגימורים.",
+  "model": {
+    "kind": "kitchen",
+    "h": 90,
+    "d": 60,
+    "variantKey": "finish",
+    "hero": {
+      "th": 0.5,
+      "ph": 1.25
+    }
+  },
+  "defaults": {
+    "w": 240,
+    "finish": "formica",
+    "body": "m3161",
+    "face": "m7101",
+    "ral": "9016",
+    "handle": "integral",
+    "upper": true,
+    "flap": "dtc",
+    "base": "plinth",
+    "dtc": false,
+    "softclose": false,
+    "uw": 0,
+    "sink": false,
+    "faucet": false,
+    "stone": false,
+    "upos": "center",
+    "stoneColor": "2141",
+    "hcolor": "black"
+  },
+  "sections": [
+    {
+      "id": "size",
+      "title": "אורך וארון עליון",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "אורך הארון התחתון",
+          "num": true,
+          "options": [
+            {
+              "v": 120
+            },
+            {
+              "v": 180
+            },
+            {
+              "v": 240
+            },
+            {
+              "v": 300
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 80,
+            "max": 400,
+            "inputLabel": "אורך בס״מ"
+          }
+        },
+        {
+          "type": "toggle",
+          "key": "upper",
+          "title": "ארון עליון",
+          "sub": "קלפה עם מנגנון הרמה, באורך לבחירה"
+        },
+        {
+          "type": "seg",
+          "key": "uw",
+          "label": "אורך הארון העליון (ס״מ)",
+          "num": true,
+          "options": [
+            {
+              "v": 0,
+              "label": "כל האורך"
+            },
+            {
+              "v": 80,
+              "label": "80"
+            },
+            {
+              "v": 100,
+              "label": "100"
+            },
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 160,
+              "label": "160"
+            },
+            {
+              "v": 180,
+              "label": "180"
+            },
+            {
+              "v": 240,
+              "label": "240"
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "min": 80,
+            "max": 400,
+            "step": 1,
+            "unit": "ס״מ",
+            "inputLabel": "אורך הארון העליון בס״מ"
+          },
+          "showWhen": {
+            "upper": true
+          }
+        },
+        {
+          "type": "seg",
+          "key": "upos",
+          "label": "מיקום הארון העליון",
+          "options": [
+            {
+              "v": "right",
+              "label": "ימין"
+            },
+            {
+              "v": "center",
+              "label": "מרכז"
+            },
+            {
+              "v": "left",
+              "label": "שמאל"
+            }
+          ],
+          "showWhen": {
+            "upper": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "fronts",
+      "title": "חזיתות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "finish",
+          "label": "גימור חזיתות",
+          "options": [
+            {
+              "v": "formica",
+              "label": "סנדוויץ׳ + פורמיקה"
+            },
+            {
+              "v": "epoxy",
+              "label": "צבע אפוקסי + ידיות אינטגרליות"
+            }
+          ],
+          "layout": "list"
+        },
+        {
+          "type": "seg",
+          "key": "handle",
+          "label": "ידיות",
+          "options": [
+            {
+              "v": "bar",
+              "label": "ידית מוט"
+            },
+            {
+              "v": "integral",
+              "label": "פרופיל אינטגרלי"
+            },
+            {
+              "v": "none",
+              "label": "ללא (לחיצה)"
+            }
+          ],
+          "showWhen": {
+            "finish": "formica"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "hcolor",
+          "label": "צבע הידית",
+          "options": [
+            {
+              "v": "black",
+              "label": "שחור"
+            },
+            {
+              "v": "nickel",
+              "label": "ניקל"
+            }
+          ],
+          "showWhen": {
+            "finish": "formica"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "צבעים",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "body",
+          "label": "משטח וגוף",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "face",
+          "label": "חזיתות",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "finish": "formica"
+          }
+        },
+        {
+          "type": "swatch",
+          "key": "ral",
+          "label": "צבע חזיתות לפי RAL",
+          "catalog": "ral",
+          "style": "ral",
+          "out": "RAL {id} · {he}",
+          "showWhen": {
+            "finish": "epoxy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "תוספות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "flap",
+          "label": "מנגנון קלפה",
+          "options": [
+            {
+              "v": "dtc",
+              "label": "DTC"
+            },
+            {
+              "v": "hk",
+              "label": "DTC HK"
+            },
+            {
+              "v": "micro",
+              "label": "מיקרו"
+            }
+          ],
+          "showWhen": {
+            "upper": true
+          }
+        },
+        {
+          "type": "seg",
+          "key": "base",
+          "label": "בסיס",
+          "options": [
+            {
+              "v": "plinth",
+              "label": "4 רגליים + צוקל"
+            },
+            {
+              "v": "none",
+              "label": "ללא"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "dtc",
+          "title": "מגירות שליפה כפולה DTC",
+          "sub": "לכל מגירה"
+        },
+        {
+          "type": "toggle",
+          "key": "softclose",
+          "title": "טריקה שקטה למגירות",
+          "sub": "דפנות מתכת DTC"
+        },
+        {
+          "type": "toggle",
+          "key": "stone",
+          "title": "משטח שיש",
+          "sub": "במקום משטח פורמיקה, בגוון לבחירה"
+        },
+        {
+          "type": "swatch",
+          "key": "stoneColor",
+          "label": "גוון השיש",
+          "catalog": "stone",
+          "style": "swatch",
+          "out": "{he}",
+          "showWhen": {
+            "stone": true
+          }
+        },
+        {
+          "type": "toggle",
+          "key": "sink",
+          "title": "כיור",
+          "sub": "מותקן במרכז המשטח"
+        },
+        {
+          "type": "toggle",
+          "key": "faucet",
+          "title": "ברז",
+          "sub": "מעל הכיור"
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  }
+}

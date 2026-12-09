@@ -1,0 +1,409 @@
+{
+  "id": "counter",
+  "name": "דלפק קבלה",
+  "family": "cabinet",
+  "codePrefix": "MCK",
+  "subtitle": "דלפק קבלה בשמונה סגנונות: ישר, מעוגל עם פסים, מעוגל חלק, מחורץ, אלכסוני, עם לוח חזית, עם קסקט חיצוני או דו־מפלסי. גובה 117 ס״מ.",
+  "note": "הגוונים במסך להמחשה. נשמח לשלוח דוגמאות פיזיות של הגימורים.",
+  "model": {
+    "kind": "counter",
+    "h": 117,
+    "d": 80,
+    "variantKey": "style",
+    "hotspots": [
+      [
+        "size",
+        "מידות"
+      ],
+      [
+        "finish",
+        "גימור"
+      ]
+    ]
+  },
+  "defaults": {
+    "style": "plain",
+    "w": 180,
+    "w2": 120,
+    "body": "m8170",
+    "face": "m5172",
+    "side": "left",
+    "rider": true,
+    "chairs": false,
+    "logo": false,
+    "logofile": "",
+    "logotone": "warm",
+    "logobg": "auto",
+    "look": "berlin",
+    "round": "both",
+    "led": false,
+    "work": "m5172",
+    "inner": "m8205",
+    "ledb": false
+  },
+  "sections": [
+    {
+      "id": "fronts",
+      "title": "דגם",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "look",
+          "label": "סגנון",
+          "options": [
+            {
+              "v": "berlin",
+              "label": "Berlin"
+            },
+            {
+              "v": "milano",
+              "label": "Milano"
+            },
+            {
+              "v": "paris",
+              "label": "Paris"
+            },
+            {
+              "v": "vienna",
+              "label": "Vienna"
+            },
+            {
+              "v": "brooklyn",
+              "label": "Brooklyn"
+            },
+            {
+              "v": "chicago",
+              "label": "Chicago"
+            },
+            {
+              "v": "london",
+              "label": "London"
+            },
+            {
+              "v": "boston",
+              "label": "Boston"
+            }
+          ],
+          "pics": "@counter"
+        },
+        {
+          "type": "seg",
+          "key": "style",
+          "label": "סוג",
+          "options": [
+            {
+              "v": "plain",
+              "label": "דלפק חלק, מלמין 28 מ״מ"
+            },
+            {
+              "v": "alu",
+              "label": "פסי קישוט אלומיניום – ישר"
+            },
+            {
+              "v": "alucorner",
+              "label": "פסי קישוט אלומיניום – פינתי"
+            },
+            {
+              "v": "strips",
+              "label": "פסי קישוט מלמין – פסים אנכיים 28 מ״מ"
+            }
+          ],
+          "layout": "list",
+          "showWhen": {
+            "look": "berlin"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "round",
+          "label": "פינות מעוגלות",
+          "showWhen": {
+            "look": [
+              "milano",
+              "paris",
+              "vienna"
+            ]
+          },
+          "options": [
+            {
+              "v": "both",
+              "label": "שתיהן"
+            },
+            {
+              "v": "left",
+              "label": "שמאל בלבד"
+            },
+            {
+              "v": "right",
+              "label": "ימין בלבד"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "אורך",
+          "num": true,
+          "optionsBy": {
+            "key": "style",
+            "map": {
+              "plain": [
+                120,
+                180,
+                240,
+                300,
+                480
+              ],
+              "alu": [
+                160,
+                240
+              ],
+              "alucorner": [
+                180,
+                240
+              ],
+              "strips": [
+                240,
+                300,
+                480
+              ]
+            }
+          },
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 100,
+            "max": 500,
+            "inputLabel": "אורך בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "w2",
+          "label": "אורך כנף פינתית",
+          "num": true,
+          "options": [
+            {
+              "v": 120
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 80,
+            "max": 240,
+            "inputLabel": "כנף בס״מ"
+          },
+          "showWhen": {
+            "style": "alucorner",
+            "look": "berlin"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "side",
+          "label": "צד השלוחה (במבט מהחזית)",
+          "options": [
+            {
+              "v": "left",
+              "label": "שמאל"
+            },
+            {
+              "v": "right",
+              "label": "ימין"
+            }
+          ],
+          "showWhen": {
+            "style": "alucorner",
+            "look": "berlin"
+          }
+        },
+        {
+          "type": "toggle",
+          "key": "chairs",
+          "title": "להציג עם כיסא ומסך",
+          "sub": "להמחשת פרופורציה בלבד. הכיסא והמסך אינם חלק מההזמנה"
+        }
+      ]
+    },
+    {
+      "id": "rider",
+      "title": "רוכב",
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "rider",
+          "title": "רוכב",
+          "sub": "מדף גבוה בראש הדלפק, בולט פנימה מעל משטח העבודה",
+          "showWhen": {
+            "look": "berlin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "logo",
+      "title": "תוספות: תאורה ולוגו",
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "logo",
+          "title": "לוגו מואר על החזית",
+          "sub": "הלוגו שלכם מודפס בתלת־ממד עם תאורה פנימית, במרכז חזית הדלפק"
+        },
+        {
+          "type": "upload",
+          "key": "logofile",
+          "label": "קובץ הלוגו",
+          "showWhen": {
+            "logo": true
+          }
+        },
+        {
+          "type": "seg",
+          "key": "logobg",
+          "label": "ניקוי הרקע",
+          "layout": "list",
+          "showWhen": {
+            "logo": true
+          },
+          "options": [
+            {
+              "v": "auto",
+              "label": "אוטומטי"
+            },
+            {
+              "v": "flat",
+              "label": "רקע בצבע אחיד"
+            },
+            {
+              "v": "lines",
+              "label": "קווים בלבד (צילום של ציור)"
+            },
+            {
+              "v": "keep",
+              "label": "בלי ניקוי"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "logotone",
+          "label": "גוון התאורה",
+          "showWhen": {
+            "logo": true
+          },
+          "options": [
+            {
+              "v": "warm",
+              "label": "לבן חם"
+            },
+            {
+              "v": "cool",
+              "label": "לבן קר"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "led",
+          "title": "תאורת לד נסתרת בבסיס",
+          "sub": "פס לד בין הצוקל לגוף הדלפק, שמאיר את הרצפה למרגלותיו. תוספת של 460 ₪",
+          "showWhen": {
+            "look": [
+              "milano",
+              "paris",
+              "vienna",
+              "brooklyn",
+              "chicago",
+              "london",
+              "boston"
+            ]
+          }
+        },
+        {
+          "type": "toggle",
+          "key": "ledb",
+          "title": "תאורת לד נסתרת בבסיס",
+          "sub": "הדלפק מוגבה על צוקל שקוע, ופס לד מתחת לחזית מאיר את הרצפה. תוספת של 460 ₪",
+          "showWhen": {
+            "look": "berlin"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "גימור",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "body",
+          "label": "חזית ודפנות",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "face",
+          "label": "משטח ורוכב",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "work",
+          "label": "משטח העבודה",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "look": [
+              "milano",
+              "paris",
+              "vienna",
+              "brooklyn",
+              "chicago",
+              "london",
+              "boston"
+            ]
+          }
+        },
+        {
+          "type": "swatch",
+          "key": "inner",
+          "label": "גוון פנימי (בין הפסים ובצד הפקיד)",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "look": [
+              "milano",
+              "brooklyn"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  },
+  "whatsapp": {
+    "MODULARY": "972505679244",
+    "MORE": "972505679244"
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "id": "cubby",
+  "name": "כוורת תאים",
+  "family": "cabinet",
+  "codePrefix": "MCC",
+  "subtitle": "כוורת תאים פתוחה ממלמין, בעובי 17 או 28 מ״מ. אפשר להוסיף מגירות נשלפות בתאים.",
+  "note": "הגוונים במסך להמחשה. נשמח לשלוח דוגמאות פיזיות של הגימורים.",
+  "model": {
+    "kind": "cabinet",
+    "front": {
+      "t": "cubes"
+    }
+  },
+  "defaults": {
+    "w": 120,
+    "h": 80,
+    "d": 40,
+    "thick": 17,
+    "body": "m3161",
+    "face": "m6810",
+    "handle": "integral",
+    "base": "none",
+    "drawers": 0,
+    "hcolor": "black"
+  },
+  "sections": [
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "רוחב",
+          "num": true,
+          "options": [
+            {
+              "v": 120
+            },
+            {
+              "v": 210
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 80,
+            "max": 300,
+            "inputLabel": "רוחב בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "h",
+          "label": "גובה",
+          "num": true,
+          "options": [
+            {
+              "v": 80
+            },
+            {
+              "v": 120
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 40,
+            "max": 200,
+            "inputLabel": "גובה בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק",
+          "num": true,
+          "options": [
+            {
+              "v": 40
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 30,
+            "max": 60,
+            "inputLabel": "עומק בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "thick",
+          "label": "עובי מלמין",
+          "num": true,
+          "options": [
+            {
+              "v": 17,
+              "label": "17 מ״מ"
+            },
+            {
+              "v": 28,
+              "label": "28 מ״מ"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fronts",
+      "title": "מגירות",
+      "controls": [
+        {
+          "type": "stepper",
+          "key": "drawers",
+          "label": "מגירות נשלפות",
+          "min": 0,
+          "max": 8
+        },
+        {
+          "type": "seg",
+          "key": "handle",
+          "label": "ידיות למגירות",
+          "options": [
+            {
+              "v": "bar",
+              "label": "ידית מוט"
+            },
+            {
+              "v": "integral",
+              "label": "פרופיל אינטגרלי"
+            },
+            {
+              "v": "none",
+              "label": "ללא (לחיצה)"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "hcolor",
+          "label": "צבע הידית",
+          "options": [
+            {
+              "v": "black",
+              "label": "שחור"
+            },
+            {
+              "v": "nickel",
+              "label": "ניקל"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "גימור",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "body",
+          "label": "גוף",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "face",
+          "label": "חזיתות מגירה",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "בסיס",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "base",
+          "label": "בסיס",
+          "options": [
+            {
+              "v": "none",
+              "label": "ללא"
+            },
+            {
+              "v": "plinth",
+              "label": "צוקל"
+            },
+            {
+              "v": "legs",
+              "label": "רגלי אלומיניום"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  }
+}

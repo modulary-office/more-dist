@@ -1,0 +1,299 @@
+{
+  "id": "partition-frameless",
+  "name": "מחיצה פריימלס",
+  "family": "partition",
+  "kind": "frameless",
+  "codePrefix": "PF",
+  "subtitle": "מחיצה מרופדת בעובי 35 מ״מ, בלי מסגרת נראית, עם פינות מעוגלות או ישרות. בכל מידה ובכל צורה, ואפשר להזמין כבר עם פלטות עבודה.",
+  "note": "הגוונים במסך להמחשה. לבחירה מדויקת נשמח לשלוח דוגמת בד ודוגמת לוח.",
+  "defaults": {
+    "shape": "E",
+    "n": 2,
+    "w": 140,
+    "d": 120,
+    "h": 120,
+    "fab": "rm016",
+    "ends": "round",
+    "top": "yes",
+    "topd": 70,
+    "tdec": "m610",
+    "ral": "9005"
+  },
+  "sections": [
+    {
+      "id": "shape",
+      "title": "צורה",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "shape",
+          "label": "צורה",
+          "options": [
+            {
+              "v": "I",
+              "label": "ישרה"
+            },
+            {
+              "v": "L",
+              "label": "פינה (ר)"
+            },
+            {
+              "v": "U",
+              "label": "ח"
+            },
+            {
+              "v": "E",
+              "label": "תאים בשורה"
+            },
+            {
+              "v": "X",
+              "label": "צלב, ארבע עמדות"
+            },
+            {
+              "v": "H",
+              "label": "תאים משני הצדדים"
+            }
+          ],
+          "layout": "list"
+        },
+        {
+          "type": "stepper",
+          "key": "n",
+          "label": "מודולים לאורך",
+          "min": 1,
+          "max": 6,
+          "dots": true,
+          "showWhen": {
+            "shape": [
+              "I",
+              "L",
+              "U",
+              "E",
+              "H"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "רוחב מודול (ס״מ)",
+          "options": [
+            {
+              "v": 80,
+              "label": "80"
+            },
+            {
+              "v": 100,
+              "label": "100"
+            },
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 140,
+              "label": "140"
+            },
+            {
+              "v": 160,
+              "label": "160"
+            },
+            {
+              "v": 180,
+              "label": "180"
+            }
+          ],
+          "num": true,
+          "custom": {
+            "label": "אחר",
+            "min": 40,
+            "max": 240,
+            "step": 1,
+            "unit": "ס״מ",
+            "inputLabel": "רוחב מודול בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק הצלע (ס״מ)",
+          "options": [
+            {
+              "v": 60,
+              "label": "60"
+            },
+            {
+              "v": 80,
+              "label": "80"
+            },
+            {
+              "v": 100,
+              "label": "100"
+            },
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 140,
+              "label": "140"
+            },
+            {
+              "v": 160,
+              "label": "160"
+            }
+          ],
+          "num": true,
+          "custom": {
+            "label": "אחר",
+            "min": 40,
+            "max": 240,
+            "step": 1,
+            "unit": "ס״מ",
+            "inputLabel": "עומק הצלע בס״מ"
+          },
+          "showWhen": {
+            "shape": [
+              "L",
+              "U",
+              "E",
+              "X",
+              "H"
+            ]
+          }
+        },
+        {
+          "type": "seg",
+          "key": "h",
+          "label": "גובה (ס״מ)",
+          "options": [
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 150,
+              "label": "150"
+            }
+          ],
+          "num": true,
+          "custom": {
+            "label": "אחר",
+            "min": 60,
+            "max": 200,
+            "step": 1,
+            "unit": "ס״מ",
+            "inputLabel": "גובה בס״מ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "חיפוי וגוון",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "fab",
+          "label": "גוון בד",
+          "catalog": "fabrics",
+          "style": "fabric",
+          "out": "{he}"
+        },
+        {
+          "type": "seg",
+          "key": "ends",
+          "label": "פינות",
+          "options": [
+            {
+              "v": "round",
+              "label": "מעוגלות"
+            },
+            {
+              "v": "square",
+              "label": "ישרות"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tops",
+      "title": "פלטות עבודה",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "top",
+          "label": "פלטות עבודה",
+          "options": [
+            {
+              "v": "yes",
+              "label": "עם פלטות"
+            },
+            {
+              "v": "none",
+              "label": "בלי פלטות"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "topd",
+          "label": "עומק הפלטה (ס״מ)",
+          "options": [
+            {
+              "v": 60,
+              "label": "60"
+            },
+            {
+              "v": 70,
+              "label": "70"
+            },
+            {
+              "v": 80,
+              "label": "80"
+            }
+          ],
+          "num": true,
+          "showWhen": {
+            "top": "yes"
+          }
+        },
+        {
+          "type": "swatch",
+          "key": "tdec",
+          "label": "גוון הפלטה",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "top": "yes"
+          }
+        },
+        {
+          "type": "swatch",
+          "key": "ral",
+          "label": "צבע רגלי הפלטה לפי RAL",
+          "catalog": "ral",
+          "style": "ral",
+          "out": "RAL {id} · {he}",
+          "showWhen": {
+            "top": "yes"
+          }
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר משוער",
+    "currency": "₪",
+    "note": "לא כולל הובלה והרכבה"
+  }
+}

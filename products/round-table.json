@@ -1,0 +1,243 @@
+{
+  "id": "round-table",
+  "name": "שולחן עגול",
+  "family": "meeting",
+  "codePrefix": "RT",
+  "subtitle": "שולחן עגול על רגל אחת באמצע: רגל פיצה (בסיס עגול שטוח) או רגל מדורה (פרופיל 70×30 מצטלב). בוחרים קוטר, גוון פלטה, קנט וצבע רגל.",
+  "note": "הגוונים במסך להמחשה.",
+  "defaults": {
+    "shape": "ellipse",
+    "w": 100,
+    "d": 100,
+    "decor": "m5172",
+    "edge": "bevel",
+    "edgec": "color",
+    "ecol": "9005",
+    "legs": "pizza",
+    "ral": "9005",
+    "box": false,
+    "mid": "cabinet",
+    "chairs": false,
+    "seats": 4,
+    "chairk": "cafe",
+    "chairc": "olive"
+  },
+  "sections": [
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "קוטר",
+          "num": true,
+          "options": [
+            {
+              "v": 80,
+              "label": "80"
+            },
+            {
+              "v": 90,
+              "label": "90"
+            },
+            {
+              "v": 100,
+              "label": "100"
+            },
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 140,
+              "label": "140"
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "min": 60,
+            "max": 160,
+            "step": 5,
+            "unit": "ס״מ",
+            "inputLabel": "קוטר בס״מ"
+          }
+        },
+        {
+          "type": "toggle",
+          "key": "chairs",
+          "title": "להציג עם כיסאות",
+          "sub": "להמחשת פרופורציה בלבד. הכיסאות אינם חלק מההזמנה"
+        },
+        {
+          "type": "seg",
+          "key": "seats",
+          "label": "כמה כיסאות",
+          "showWhen": {
+            "chairs": true
+          },
+          "options": [
+            {
+              "v": 2,
+              "label": "2"
+            },
+            {
+              "v": 3,
+              "label": "3"
+            },
+            {
+              "v": 4,
+              "label": "4"
+            },
+            {
+              "v": 5,
+              "label": "5"
+            },
+            {
+              "v": 6,
+              "label": "6"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "chairk",
+          "label": "סוג הכיסא",
+          "showWhen": {
+            "chairs": true
+          },
+          "options": [
+            {
+              "v": "cafe",
+              "label": "כיסא פלסטיק"
+            },
+            {
+              "v": "office",
+              "label": "כיסא משרדי"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "chairc",
+          "label": "צבע הכיסא",
+          "showWhen": {
+            "chairs": true,
+            "chairk": "cafe"
+          },
+          "options": [
+            {
+              "v": "olive",
+              "label": "זית"
+            },
+            {
+              "v": "grey",
+              "label": "אפור"
+            },
+            {
+              "v": "black",
+              "label": "שחור"
+            },
+            {
+              "v": "white",
+              "label": "לבן"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "title": "פלטה וקנט",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "decor",
+          "label": "גוון הפלטה",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "seg",
+          "key": "edge",
+          "label": "פרופיל הקנט",
+          "options": [
+            {
+              "v": "straight",
+              "label": "ישר"
+            },
+            {
+              "v": "bevel",
+              "label": "מדוקק"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "edgec",
+          "label": "צבע הקנט",
+          "options": [
+            {
+              "v": "match",
+              "label": "PVC תואם לפלטה"
+            },
+            {
+              "v": "color",
+              "label": "בצבע"
+            }
+          ]
+        },
+        {
+          "type": "swatch",
+          "key": "ecol",
+          "label": "צבע הקנט לפי RAL",
+          "catalog": "ral",
+          "style": "ral",
+          "out": "RAL {id} · {he}",
+          "showWhen": {
+            "edgec": "color"
+          }
+        }
+      ]
+    },
+    {
+      "id": "legs",
+      "title": "רגל",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "legs",
+          "label": "דגם",
+          "options": [
+            {
+              "v": "pizza",
+              "label": "רגל פיצה"
+            },
+            {
+              "v": "bonfire",
+              "label": "רגל מדורה"
+            }
+          ]
+        },
+        {
+          "type": "swatch",
+          "key": "ral",
+          "label": "צבע הרגליים לפי RAL",
+          "catalog": "ral",
+          "style": "ral",
+          "out": "RAL {id} · {he}"
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר משוער",
+    "currency": "₪",
+    "note": "לא כולל הובלה והרכבה"
+  },
+  "model": {
+    "circle": true
+  }
+}

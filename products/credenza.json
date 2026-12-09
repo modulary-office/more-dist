@@ -1,0 +1,321 @@
+{
+  "id": "credenza",
+  "name": "שלוחת מנהל",
+  "family": "cabinet",
+  "codePrefix": "MCR",
+  "subtitle": "שלוחה בגובה 65 ס״מ עם גב מלא, בשילוב מגירות, דלתות ותאים פתוחים.",
+  "note": "הגוונים במסך להמחשה. נשמח לשלוח דוגמאות פיזיות של הגימורים.",
+  "model": {
+    "kind": "cabinet",
+    "fronts": {
+      "doorDrawers80": {
+        "t": "cols",
+        "cols": [
+          {
+            "k": "door",
+            "w": 1
+          },
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          }
+        ]
+      },
+      "doorsDrawers": {
+        "t": "cols",
+        "cols": [
+          {
+            "k": "doors",
+            "w": 2
+          },
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          }
+        ]
+      },
+      "slideDrawers": {
+        "t": "cols",
+        "cols": [
+          {
+            "k": "slide",
+            "w": 2
+          },
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          }
+        ]
+      },
+      "cpu": {
+        "t": "cols",
+        "cols": [
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          },
+          {
+            "k": "door",
+            "w": 1
+          },
+          {
+            "k": "cpu",
+            "w": 1
+          }
+        ]
+      },
+      "drawersOpen": {
+        "t": "cols",
+        "cols": [
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          },
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          },
+          {
+            "k": "open",
+            "n": 2,
+            "w": 1
+          }
+        ]
+      },
+      "full": {
+        "t": "cols",
+        "cols": [
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          },
+          {
+            "k": "door",
+            "w": 1
+          },
+          {
+            "k": "open",
+            "n": 2,
+            "w": 1
+          },
+          {
+            "k": "cubby",
+            "n": 2,
+            "w": 0.8
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "front": "doorsDrawers",
+    "w": 120,
+    "h": 65,
+    "d": 40,
+    "body": "m3161",
+    "face": "m6810",
+    "handle": "bar",
+    "base": "none",
+    "back": true,
+    "softclose": false,
+    "hcolor": "black"
+  },
+  "sections": [
+    {
+      "id": "fronts",
+      "title": "תצורה",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "front",
+          "label": "סוג",
+          "options": [
+            {
+              "v": "doorDrawers80",
+              "label": "דלת + מגירות · 80 ס״מ"
+            },
+            {
+              "v": "doorsDrawers",
+              "label": "דלתות פתיחה + מגירות · 120 ס״מ"
+            },
+            {
+              "v": "slideDrawers",
+              "label": "דלתות הזזה + מגירות · 120 ס״מ"
+            },
+            {
+              "v": "cpu",
+              "label": "מגירות + תא למחשב · 120 ס״מ"
+            },
+            {
+              "v": "drawersOpen",
+              "label": "מגירות + תאים פתוחים בקצה · 180 ס״מ"
+            },
+            {
+              "v": "full",
+              "label": "מגירות + דלת + 2 תאים + כוורת · 220 ס״מ"
+            }
+          ],
+          "layout": "list"
+        },
+        {
+          "type": "seg",
+          "key": "handle",
+          "label": "ידיות",
+          "options": [
+            {
+              "v": "bar",
+              "label": "ידית מוט"
+            },
+            {
+              "v": "integral",
+              "label": "פרופיל אינטגרלי"
+            },
+            {
+              "v": "none",
+              "label": "ללא (לחיצה)"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "hcolor",
+          "label": "צבע הידית",
+          "options": [
+            {
+              "v": "black",
+              "label": "שחור"
+            },
+            {
+              "v": "nickel",
+              "label": "ניקל"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "רוחב",
+          "num": true,
+          "optionsBy": {
+            "key": "front",
+            "map": {
+              "doorDrawers80": [
+                80
+              ],
+              "doorsDrawers": [
+                120
+              ],
+              "slideDrawers": [
+                120
+              ],
+              "cpu": [
+                120
+              ],
+              "drawersOpen": [
+                180
+              ],
+              "full": [
+                220
+              ]
+            }
+          },
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 60,
+            "max": 260,
+            "inputLabel": "רוחב בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק",
+          "num": true,
+          "options": [
+            {
+              "v": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "גימור",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "body",
+          "label": "גוף",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "face",
+          "label": "חזיתות",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "תוספות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "base",
+          "label": "בסיס",
+          "options": [
+            {
+              "v": "none",
+              "label": "ללא"
+            },
+            {
+              "v": "plinth",
+              "label": "צוקל"
+            },
+            {
+              "v": "legs",
+              "label": "רגלי אלומיניום"
+            },
+            {
+              "v": "wheels",
+              "label": "גלגלים"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "softclose",
+          "title": "טריקה שקטה DTC",
+          "sub": "לכל מגירה"
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  }
+}

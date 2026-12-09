@@ -1,0 +1,267 @@
+{
+  "id": "shelf-open",
+  "name": "כוננית",
+  "family": "cabinet",
+  "codePrefix": "MCB",
+  "subtitle": "כוננית מדפים פתוחה, עם או בלי דלתות תחתונות ודלתות זכוכית.",
+  "note": "הגוונים במסך להמחשה. נשמח לשלוח דוגמאות פיזיות של הגימורים.",
+  "model": {
+    "kind": "cabinet",
+    "fronts": {
+      "open": {
+        "t": "open"
+      },
+      "openDoors": {
+        "t": "openDoors",
+        "doorH": 80
+      }
+    }
+  },
+  "defaults": {
+    "w": 80,
+    "h": 210,
+    "d": 40,
+    "front": "openDoors",
+    "body": "m3161",
+    "face": "m6810",
+    "handle": "bar",
+    "glass": "none",
+    "base": "none",
+    "lock": false,
+    "back": false,
+    "side28": false,
+    "shelves": 0,
+    "hcolor": "black"
+  },
+  "sections": [
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "רוחב",
+          "num": true,
+          "options": [
+            {
+              "v": 80
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 40,
+            "max": 160,
+            "inputLabel": "רוחב בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "h",
+          "label": "גובה",
+          "num": true,
+          "options": [
+            {
+              "v": 210
+            },
+            {
+              "v": 240
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 80,
+            "max": 260,
+            "inputLabel": "גובה בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק",
+          "num": true,
+          "options": [
+            {
+              "v": 30
+            },
+            {
+              "v": 40
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 25,
+            "max": 60,
+            "inputLabel": "עומק בס״מ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fronts",
+      "title": "חזיתות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "front",
+          "label": "סוג",
+          "options": [
+            {
+              "v": "open",
+              "label": "מדפים פתוחים"
+            },
+            {
+              "v": "openDoors",
+              "label": "פתוחה + דלתות תחתונות"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "glass",
+          "label": "דלתות זכוכית (גובה 120)",
+          "options": [
+            {
+              "v": "none",
+              "label": "ללא"
+            },
+            {
+              "v": "clear",
+              "label": "זכוכית"
+            },
+            {
+              "v": "tempered",
+              "label": "מחוסמת"
+            }
+          ],
+          "showWhen": {
+            "front": "openDoors"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "handle",
+          "label": "ידיות",
+          "options": [
+            {
+              "v": "bar",
+              "label": "ידית מוט"
+            },
+            {
+              "v": "integral",
+              "label": "פרופיל אינטגרלי"
+            },
+            {
+              "v": "none",
+              "label": "ללא (לחיצה)"
+            }
+          ],
+          "showWhen": {
+            "front": "openDoors"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "hcolor",
+          "label": "צבע הידית",
+          "options": [
+            {
+              "v": "black",
+              "label": "שחור"
+            },
+            {
+              "v": "nickel",
+              "label": "ניקל"
+            }
+          ],
+          "showWhen": {
+            "front": "openDoors"
+          }
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "גימור",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "body",
+          "label": "גוף",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "face",
+          "label": "חזיתות",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "תוספות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "base",
+          "label": "בסיס",
+          "options": [
+            {
+              "v": "none",
+              "label": "ללא"
+            },
+            {
+              "v": "plinth",
+              "label": "צוקל"
+            }
+          ]
+        },
+        {
+          "type": "stepper",
+          "key": "shelves",
+          "label": "מדפים נוספים",
+          "min": 0,
+          "max": 6
+        },
+        {
+          "type": "toggle",
+          "key": "lock",
+          "title": "מנעול",
+          "sub": "לכל זוג דלתות",
+          "showWhen": {
+            "front": "openDoors"
+          }
+        },
+        {
+          "type": "toggle",
+          "key": "back",
+          "title": "גב מלא",
+          "sub": ""
+        },
+        {
+          "type": "toggle",
+          "key": "side28",
+          "title": "דפנות 28 מ״מ",
+          "sub": ""
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  }
+}

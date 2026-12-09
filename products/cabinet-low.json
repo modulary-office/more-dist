@@ -1,0 +1,284 @@
+{
+  "id": "cabinet-low",
+  "name": "ארון נמוך",
+  "family": "cabinet",
+  "codePrefix": "MCL",
+  "subtitle": "ארון נמוך בגוף ודלתות מלמין 17 מ״מ, כולל קסקט. מידות סטנדרט או לפי מידה.",
+  "note": "הגוונים במסך להמחשה. נשמח לשלוח דוגמאות פיזיות של הגימורים.",
+  "model": {
+    "kind": "cabinet",
+    "fronts": {
+      "doors": {
+        "t": "doors"
+      },
+      "doorsDrawers": {
+        "t": "cols",
+        "cols": [
+          {
+            "k": "doors",
+            "w": 2
+          },
+          {
+            "k": "drawers",
+            "n": 3,
+            "w": 1
+          },
+          {
+            "k": "doors",
+            "w": 2
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "w": 160,
+    "h": 90,
+    "d": 40,
+    "front": "doors",
+    "body": "m3161",
+    "face": "m6810",
+    "handle": "bar",
+    "base": "plinth",
+    "lock": false,
+    "back": false,
+    "side28": false,
+    "shelves": 0,
+    "hcolor": "black",
+    "capOn": false,
+    "capdec": "m5173"
+  },
+  "sections": [
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "רוחב",
+          "num": true,
+          "options": [
+            {
+              "v": 80
+            },
+            {
+              "v": 120
+            },
+            {
+              "v": 160
+            },
+            {
+              "v": 200
+            },
+            {
+              "v": 240
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 40,
+            "max": 300,
+            "inputLabel": "רוחב בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "h",
+          "label": "גובה",
+          "num": true,
+          "options": [
+            {
+              "v": 90
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 60,
+            "max": 120,
+            "inputLabel": "גובה בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק",
+          "num": true,
+          "options": [
+            {
+              "v": 40
+            },
+            {
+              "v": 50
+            },
+            {
+              "v": 60
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 30,
+            "max": 60,
+            "inputLabel": "עומק בס״מ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fronts",
+      "title": "חזיתות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "front",
+          "label": "סוג",
+          "options": [
+            {
+              "v": "doors",
+              "label": "דלתות"
+            },
+            {
+              "v": "doorsDrawers",
+              "label": "דלתות + מגירות"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "handle",
+          "label": "ידיות",
+          "options": [
+            {
+              "v": "bar",
+              "label": "ידית מוט"
+            },
+            {
+              "v": "integral",
+              "label": "פרופיל אינטגרלי"
+            },
+            {
+              "v": "none",
+              "label": "ללא (לחיצה)"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "hcolor",
+          "label": "צבע הידית",
+          "options": [
+            {
+              "v": "black",
+              "label": "שחור"
+            },
+            {
+              "v": "nickel",
+              "label": "ניקל"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "גימור",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "body",
+          "label": "גוף",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "face",
+          "label": "חזיתות",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "toggle",
+          "key": "capOn",
+          "title": "קסקט עליון",
+          "sub": "פלטה 28 מ״מ מעל הארון, בגוון משלה"
+        },
+        {
+          "type": "swatch",
+          "key": "capdec",
+          "label": "גוון הקסקט",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "capOn": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "תוספות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "base",
+          "label": "בסיס",
+          "options": [
+            {
+              "v": "plinth",
+              "label": "צוקל בגוון הגוף"
+            },
+            {
+              "v": "metal",
+              "label": "צוקל מתכת"
+            },
+            {
+              "v": "none",
+              "label": "ללא"
+            }
+          ]
+        },
+        {
+          "type": "stepper",
+          "key": "shelves",
+          "label": "מדפים נוספים",
+          "min": 0,
+          "max": 4
+        },
+        {
+          "type": "toggle",
+          "key": "lock",
+          "title": "מנעול",
+          "sub": "לכל זוג דלתות"
+        },
+        {
+          "type": "toggle",
+          "key": "back",
+          "title": "גב מלא",
+          "sub": ""
+        },
+        {
+          "type": "toggle",
+          "key": "side28",
+          "title": "דפנות 28 מ״מ",
+          "sub": ""
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  }
+}

@@ -1,0 +1,344 @@
+{
+  "id": "partition-thick",
+  "name": "מחיצה עבה",
+  "family": "partition",
+  "kind": "thick",
+  "codePrefix": "PK",
+  "subtitle": "מחיצה בעובי 6 ס״מ, גוף מתכת בחיפוי פרופיל אלומיניום צבוע. בד, לוחות מלמין או שילוב, פס זכוכית עליון, ואפשר להזמין כבר עם פלטות עבודה.",
+  "note": "הגוונים במסך להמחשה. לבחירה מדויקת נשמח לשלוח דוגמת בד ודוגמת לוח.",
+  "defaults": {
+    "shape": "X",
+    "n": 2,
+    "w": 140,
+    "d": 80,
+    "h": 150,
+    "fill": "combo",
+    "fab": "rm016",
+    "dec": "m615",
+    "glass": "frost",
+    "ral": "7035",
+    "top": "yes",
+    "topd": 70,
+    "tdec": "m610"
+  },
+  "sections": [
+    {
+      "id": "shape",
+      "title": "צורה",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "shape",
+          "label": "צורה",
+          "options": [
+            {
+              "v": "I",
+              "label": "ישרה"
+            },
+            {
+              "v": "L",
+              "label": "פינה (ר)"
+            },
+            {
+              "v": "U",
+              "label": "ח"
+            },
+            {
+              "v": "E",
+              "label": "תאים בשורה"
+            },
+            {
+              "v": "X",
+              "label": "צלב, ארבע עמדות"
+            },
+            {
+              "v": "H",
+              "label": "תאים משני הצדדים"
+            }
+          ],
+          "layout": "list"
+        },
+        {
+          "type": "stepper",
+          "key": "n",
+          "label": "מודולים לאורך",
+          "min": 1,
+          "max": 6,
+          "dots": true,
+          "showWhen": {
+            "shape": [
+              "I",
+              "L",
+              "U",
+              "E",
+              "H"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "רוחב מודול (ס״מ)",
+          "options": [
+            {
+              "v": 80,
+              "label": "80"
+            },
+            {
+              "v": 100,
+              "label": "100"
+            },
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 140,
+              "label": "140"
+            },
+            {
+              "v": 160,
+              "label": "160"
+            },
+            {
+              "v": 180,
+              "label": "180"
+            }
+          ],
+          "num": true,
+          "custom": {
+            "label": "אחר",
+            "min": 40,
+            "max": 240,
+            "step": 1,
+            "unit": "ס״מ",
+            "inputLabel": "רוחב מודול בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק הצלע (ס״מ)",
+          "options": [
+            {
+              "v": 60,
+              "label": "60"
+            },
+            {
+              "v": 80,
+              "label": "80"
+            },
+            {
+              "v": 100,
+              "label": "100"
+            },
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 140,
+              "label": "140"
+            },
+            {
+              "v": 160,
+              "label": "160"
+            }
+          ],
+          "num": true,
+          "custom": {
+            "label": "אחר",
+            "min": 40,
+            "max": 240,
+            "step": 1,
+            "unit": "ס״מ",
+            "inputLabel": "עומק הצלע בס״מ"
+          },
+          "showWhen": {
+            "shape": [
+              "L",
+              "U",
+              "E",
+              "X",
+              "H"
+            ]
+          }
+        },
+        {
+          "type": "seg",
+          "key": "h",
+          "label": "גובה (ס״מ)",
+          "options": [
+            {
+              "v": 120,
+              "label": "120"
+            },
+            {
+              "v": 150,
+              "label": "150"
+            },
+            {
+              "v": 170,
+              "label": "170"
+            }
+          ],
+          "num": true
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "חיפוי וגוון",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "fill",
+          "label": "חיפוי",
+          "options": [
+            {
+              "v": "fabric",
+              "label": "בד"
+            },
+            {
+              "v": "combo",
+              "label": "מלמין למטה, בד למעלה"
+            },
+            {
+              "v": "melamine",
+              "label": "לוחות מלמין"
+            }
+          ],
+          "layout": "list"
+        },
+        {
+          "type": "swatch",
+          "key": "fab",
+          "label": "גוון בד",
+          "catalog": "fabrics",
+          "style": "fabric",
+          "out": "{he}",
+          "showWhen": {
+            "fill": [
+              "fabric",
+              "combo"
+            ]
+          }
+        },
+        {
+          "type": "swatch",
+          "key": "dec",
+          "label": "גוון מלמין",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "fill": [
+              "combo",
+              "melamine"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "frame",
+      "title": "פרופיל אלומיניום וזכוכית",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "ral",
+          "label": "צבע הפרופיל לפי RAL",
+          "catalog": "ral",
+          "style": "ral",
+          "out": "RAL {id} · {he}"
+        },
+        {
+          "type": "seg",
+          "key": "glass",
+          "label": "פס זכוכית עליון",
+          "options": [
+            {
+              "v": "none",
+              "label": "ללא"
+            },
+            {
+              "v": "clear",
+              "label": "שקופה"
+            },
+            {
+              "v": "frost",
+              "label": "מחוסמת חלבית"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tops",
+      "title": "פלטות עבודה",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "top",
+          "label": "פלטות עבודה",
+          "options": [
+            {
+              "v": "yes",
+              "label": "עם פלטות"
+            },
+            {
+              "v": "none",
+              "label": "בלי פלטות"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "topd",
+          "label": "עומק הפלטה (ס״מ)",
+          "options": [
+            {
+              "v": 60,
+              "label": "60"
+            },
+            {
+              "v": 70,
+              "label": "70"
+            },
+            {
+              "v": 80,
+              "label": "80"
+            }
+          ],
+          "num": true,
+          "showWhen": {
+            "top": "yes"
+          }
+        },
+        {
+          "type": "swatch",
+          "key": "tdec",
+          "label": "גוון הפלטה",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "top": "yes"
+          }
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר משוער",
+    "currency": "₪",
+    "note": "לא כולל הובלה והרכבה"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "id": "cabinet-sliding",
+  "name": "ארון דלתות הזזה",
+  "family": "cabinet",
+  "codePrefix": "MCS",
+  "subtitle": "ארון עם דלתות הזזה על מסילות. מעל 160 ס״מ גובה – 4 דלתות בשתי קומות.",
+  "note": "הגוונים במסך להמחשה. נשמח לשלוח דוגמאות פיזיות של הגימורים.",
+  "model": {
+    "kind": "cabinet",
+    "front": {
+      "t": "sliding",
+      "rows": "auto"
+    }
+  },
+  "defaults": {
+    "w": 120,
+    "h": 90,
+    "d": 40,
+    "body": "m3161",
+    "face": "m6810",
+    "base": "none",
+    "rails": "plastic",
+    "lock": false,
+    "back": false
+  },
+  "sections": [
+    {
+      "id": "size",
+      "title": "מידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "רוחב",
+          "num": true,
+          "options": [
+            {
+              "v": 120
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 80,
+            "max": 240,
+            "inputLabel": "רוחב בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "h",
+          "label": "גובה",
+          "num": true,
+          "options": [
+            {
+              "v": 90
+            },
+            {
+              "v": 130
+            },
+            {
+              "v": 210
+            },
+            {
+              "v": 240
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 70,
+            "max": 260,
+            "inputLabel": "גובה בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק",
+          "num": true,
+          "options": [
+            {
+              "v": 40
+            },
+            {
+              "v": 50
+            },
+            {
+              "v": 60
+            }
+          ],
+          "custom": {
+            "label": "אחר",
+            "step": 1,
+            "unit": "ס״מ",
+            "min": 30,
+            "max": 60,
+            "inputLabel": "עומק בס״מ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fronts",
+      "title": "מסילות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "rails",
+          "label": "סוג מסילה",
+          "options": [
+            {
+              "v": "plastic",
+              "label": "פלסטיק"
+            },
+            {
+              "v": "alu",
+              "label": "אלומיניום"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "גימור",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "body",
+          "label": "גוף",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        },
+        {
+          "type": "swatch",
+          "key": "face",
+          "label": "חזיתות",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}"
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "תוספות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "base",
+          "label": "בסיס",
+          "options": [
+            {
+              "v": "none",
+              "label": "ללא"
+            },
+            {
+              "v": "plinth",
+              "label": "צוקל"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "lock",
+          "title": "מנעול לחיצה",
+          "sub": "לכל דלת"
+        },
+        {
+          "type": "toggle",
+          "key": "back",
+          "title": "גב מלא",
+          "sub": ""
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  }
+}

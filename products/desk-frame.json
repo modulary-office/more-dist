@@ -1,0 +1,1374 @@
+{
+  "id": "desk-frame",
+  "name": "שלד לשולחן",
+  "family": "desk",
+  "codePrefix": "MDF",
+  "subtitle": "שלדי מתכת לשולחנות, בלי פלטה או עם פלטה לבחירה. מגיעים בלבן, שחור, גרפיט או כל גוון RAL.",
+  "note": "השלדים בייבוא, בצבעי לבן, שחור, גרפיט וכחול, או בכל גוון RAL בתוספת. הגוונים במסך להמחשה.",
+  "model": {
+    "frames": {
+      "intel": {
+        "he": "אינטל",
+        "type": "posts"
+      },
+      "rose": {
+        "he": "רוז",
+        "type": "loop",
+        "front": 7,
+        "edge": 3
+      },
+      "lotus": {
+        "he": "לוטוס",
+        "type": "trapez"
+      },
+      "x": {
+        "he": "איקס",
+        "type": "xleg"
+      },
+      "verona": {
+        "he": "ורונה",
+        "type": "angled"
+      },
+      "latte": {
+        "he": "לאטה",
+        "type": "kink"
+      },
+      "wood": {
+        "he": "עץ",
+        "type": "wood"
+      },
+      "arco": {
+        "he": "ארקו",
+        "type": "posts"
+      },
+      "quadro": {
+        "he": "קואדרו",
+        "type": "loop"
+      },
+      "joy-open": {
+        "he": "ג׳וי פתוח",
+        "type": "posts"
+      },
+      "joy-closed": {
+        "he": "ג׳וי חלון סגור",
+        "type": "loop"
+      },
+      "bari": {
+        "he": "בארי",
+        "type": "cast"
+      },
+      "venice": {
+        "he": "ונציה",
+        "type": "zigzag"
+      },
+      "play": {
+        "he": "FLY",
+        "type": "tripod"
+      },
+      "barcelona": {
+        "he": "ברצלונה",
+        "type": "aframe"
+      },
+      "gesher": {
+        "he": "גשר",
+        "type": "bow"
+      },
+      "spider": {
+        "he": "ספיידר",
+        "type": "spider"
+      },
+      "electric": {
+        "he": "חשמלי מתכוונן",
+        "type": "electric"
+      },
+      "trapez": {
+        "he": "טרפז",
+        "type": "vtrap"
+      }
+    },
+    "tops": {
+      "m28": {
+        "he": "מלמין 28 מ״מ, קנט ישר",
+        "t": 28,
+        "edge": "straight"
+      },
+      "m17": {
+        "he": "מלמין 17 מ״מ, קנט ישר",
+        "t": 17,
+        "edge": "straight"
+      },
+      "b24": {
+        "he": "מלמין 24 מ״מ, קנט משופע",
+        "t": 24,
+        "edge": "bevel"
+      },
+      "f28": {
+        "he": "סנדוויץ׳ פורמייקה 28 מ״מ",
+        "t": 28,
+        "edge": "straight"
+      },
+      "mdf28": {
+        "he": "MDF פורמייקה 28 מ״מ, קנט אפוקסי",
+        "t": 28,
+        "edge": "epoxy"
+      },
+      "v30": {
+        "he": "MDF פורניר 30 מ״מ, קנט משופע",
+        "t": 30,
+        "edge": "bevel"
+      },
+      "m40": {
+        "he": "פלטה 40 מ״מ, קנט ישר",
+        "t": 40,
+        "edge": "straight"
+      }
+    }
+  },
+  "defaults": {
+    "frame": "intel",
+    "layout": "single",
+    "n": 2,
+    "w": 160,
+    "d": 80,
+    "top": "none",
+    "decor": "m5172",
+    "fcolor": "9016",
+    "motor": "single",
+    "holes": true,
+    "tray": false,
+    "modesty": true,
+    "nickel": false,
+    "panel": "right",
+    "pos": "sit",
+    "pbox": false
+  },
+  "sections": [
+    {
+      "id": "frame",
+      "title": "שלד",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "frame",
+          "label": "דגם שלד",
+          "pics": "desks",
+          "layout": "wrap",
+          "options": [
+            {
+              "v": "intel",
+              "label": "אינטל"
+            },
+            {
+              "v": "rose",
+              "label": "רוז"
+            },
+            {
+              "v": "lotus",
+              "label": "לוטוס"
+            },
+            {
+              "v": "x",
+              "label": "איקס"
+            },
+            {
+              "v": "verona",
+              "label": "ורונה"
+            },
+            {
+              "v": "latte",
+              "label": "לאטה"
+            },
+            {
+              "v": "wood",
+              "label": "עץ"
+            },
+            {
+              "v": "trapez",
+              "label": "טרפז"
+            },
+            {
+              "v": "arco",
+              "label": "ארקו"
+            },
+            {
+              "v": "quadro",
+              "label": "קואדרו"
+            },
+            {
+              "v": "joy-open",
+              "label": "ג׳וי פתוח"
+            },
+            {
+              "v": "joy-closed",
+              "label": "ג׳וי חלון סגור"
+            },
+            {
+              "v": "bari",
+              "label": "בארי"
+            },
+            {
+              "v": "venice",
+              "label": "ונציה"
+            },
+            {
+              "v": "play",
+              "label": "FLY"
+            },
+            {
+              "v": "barcelona",
+              "label": "ברצלונה"
+            },
+            {
+              "v": "gesher",
+              "label": "גשר"
+            },
+            {
+              "v": "spider",
+              "label": "ספיידר"
+            },
+            {
+              "v": "electric",
+              "label": "חשמלי מתכוונן"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "motor",
+          "label": "מנוע",
+          "showWhen": {
+            "frame": "electric"
+          },
+          "options": [
+            {
+              "v": "single",
+              "label": "מנוע יחיד"
+            },
+            {
+              "v": "dual",
+              "label": "שני מנועים"
+            },
+            {
+              "v": "mono",
+              "label": "רגל אחת (עמוד מרכזי)"
+            }
+          ],
+          "layout": "list"
+        },
+        {
+          "type": "seg",
+          "key": "panel",
+          "label": "לוח בקרה",
+          "showWhen": {
+            "frame": "electric"
+          },
+          "options": [
+            {
+              "v": "right",
+              "label": "מימין"
+            },
+            {
+              "v": "left",
+              "label": "משמאל"
+            }
+          ]
+        },
+        {
+          "type": "seg",
+          "key": "pos",
+          "label": "הדגמת גובה",
+          "showWhen": {
+            "frame": "electric"
+          },
+          "options": [
+            {
+              "v": "sit",
+              "label": "ישיבה"
+            },
+            {
+              "v": "stand",
+              "label": "עמידה"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "size",
+      "title": "תצורה ומידות",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "layout",
+          "label": "תצורה",
+          "layout": "list",
+          "optionsBy": {
+            "key": "frame",
+            "map": {
+              "intel": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "pair",
+                  "label": "זוג שולחנות מול מול"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "rose": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "pair",
+                  "label": "זוג שולחנות מול מול"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "lotus": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "pair",
+                  "label": "זוג שולחנות מול מול"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "x": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                }
+              ],
+              "verona": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "latte": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "arco": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "quadro": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "joy-open": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "joy-closed": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "bari": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "pair",
+                  "label": "זוג שולחנות מול מול"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "venice": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                }
+              ],
+              "play": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                }
+              ],
+              "barcelona": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "pair",
+                  "label": "זוג שולחנות מול מול"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "gesher": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "pair",
+                  "label": "זוג שולחנות מול מול"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "spider": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "electric": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                }
+              ],
+              "wood": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ],
+              "trapez": [
+                {
+                  "v": "single",
+                  "label": "שולחן יחיד"
+                },
+                {
+                  "v": "row",
+                  "label": "שורת שולחנות"
+                },
+                {
+                  "v": "pair",
+                  "label": "זוג שולחנות מול מול"
+                },
+                {
+                  "v": "bench",
+                  "label": "בנץ׳ ארבע עמדות"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "stepper",
+          "key": "n",
+          "label": "שולחנות בשורה",
+          "min": 2,
+          "max": 6,
+          "showWhen": {
+            "layout": "row"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "w",
+          "label": "אורך",
+          "num": true,
+          "optionsBy": {
+            "key": [
+              "layout",
+              "frame"
+            ],
+            "map": {
+              "single|intel": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|intel": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "pair|intel": [
+                180
+              ],
+              "bench|intel": [
+                300,
+                330,
+                360
+              ],
+              "single|rose": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|rose": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "pair|rose": [
+                180
+              ],
+              "bench|rose": [
+                300,
+                330,
+                360
+              ],
+              "single|lotus": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|lotus": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "pair|lotus": [
+                180
+              ],
+              "bench|lotus": [
+                300,
+                330,
+                360
+              ],
+              "single|x": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|x": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "single|verona": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|verona": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|verona": [
+                300,
+                330,
+                360
+              ],
+              "single|latte": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|latte": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|latte": [
+                300,
+                330,
+                360
+              ],
+              "single|arco": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|arco": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|arco": [
+                300,
+                330,
+                360
+              ],
+              "single|quadro": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|quadro": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|quadro": [
+                300,
+                330,
+                360
+              ],
+              "single|joy-open": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|joy-open": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|joy-open": [
+                300,
+                330,
+                360
+              ],
+              "single|joy-closed": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|joy-closed": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|joy-closed": [
+                300,
+                330,
+                360
+              ],
+              "single|bari": [
+                160,
+                180,
+                200
+              ],
+              "row|bari": [
+                160,
+                180,
+                200
+              ],
+              "pair|bari": [
+                180
+              ],
+              "bench|bari": [
+                300,
+                330,
+                360
+              ],
+              "single|venice": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|venice": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "single|play": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|play": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "single|barcelona": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|barcelona": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "pair|barcelona": [
+                240
+              ],
+              "bench|barcelona": [
+                360
+              ],
+              "single|gesher": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|gesher": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "pair|gesher": [
+                180
+              ],
+              "bench|gesher": [
+                300,
+                330,
+                360
+              ],
+              "single|spider": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|spider": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|spider": [
+                300,
+                330,
+                360
+              ],
+              "single|electric": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|electric": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "single|wood": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|wood": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "bench|wood": [
+                300,
+                330,
+                360
+              ],
+              "single|trapez": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "row|trapez": [
+                120,
+                140,
+                160,
+                180
+              ],
+              "pair|trapez": [
+                180
+              ],
+              "bench|trapez": [
+                300,
+                330,
+                360
+              ]
+            }
+          },
+          "custom": {
+            "label": "אחר",
+            "min": 100,
+            "max": 400,
+            "step": 1,
+            "unit": "ס״מ",
+            "inputLabel": "אורך בס״מ"
+          }
+        },
+        {
+          "type": "seg",
+          "key": "d",
+          "label": "עומק",
+          "num": true,
+          "optionsBy": {
+            "key": [
+              "layout",
+              "frame"
+            ],
+            "map": {
+              "single|intel": [
+                60,
+                70,
+                80
+              ],
+              "row|intel": [
+                60,
+                70,
+                80
+              ],
+              "pair|intel": [
+                118,
+                138
+              ],
+              "bench|intel": [
+                118,
+                138
+              ],
+              "single|rose": [
+                60,
+                70,
+                80
+              ],
+              "row|rose": [
+                60,
+                70,
+                80
+              ],
+              "pair|rose": [
+                118,
+                138
+              ],
+              "bench|rose": [
+                118,
+                138
+              ],
+              "single|lotus": [
+                60,
+                70,
+                80
+              ],
+              "row|lotus": [
+                60,
+                70,
+                80
+              ],
+              "pair|lotus": [
+                118,
+                138
+              ],
+              "bench|lotus": [
+                118,
+                138
+              ],
+              "single|x": [
+                70,
+                80
+              ],
+              "row|x": [
+                70,
+                80
+              ],
+              "single|verona": [
+                70,
+                80,
+                90
+              ],
+              "row|verona": [
+                70,
+                80,
+                90
+              ],
+              "bench|verona": [
+                118,
+                138
+              ],
+              "single|latte": [
+                60,
+                70,
+                80
+              ],
+              "row|latte": [
+                60,
+                70,
+                80
+              ],
+              "bench|latte": [
+                118,
+                138
+              ],
+              "single|arco": [
+                60,
+                70,
+                80
+              ],
+              "row|arco": [
+                60,
+                70,
+                80
+              ],
+              "bench|arco": [
+                118,
+                138
+              ],
+              "single|quadro": [
+                60,
+                70,
+                80
+              ],
+              "row|quadro": [
+                60,
+                70,
+                80
+              ],
+              "bench|quadro": [
+                118,
+                138
+              ],
+              "single|joy-open": [
+                70,
+                80
+              ],
+              "row|joy-open": [
+                70,
+                80
+              ],
+              "bench|joy-open": [
+                118,
+                138
+              ],
+              "single|joy-closed": [
+                70,
+                80
+              ],
+              "row|joy-closed": [
+                70,
+                80
+              ],
+              "bench|joy-closed": [
+                118,
+                138
+              ],
+              "single|bari": [
+                70,
+                80
+              ],
+              "row|bari": [
+                70,
+                80
+              ],
+              "pair|bari": [
+                138,
+                158
+              ],
+              "bench|bari": [
+                138,
+                158
+              ],
+              "single|venice": [
+                70,
+                80,
+                90
+              ],
+              "row|venice": [
+                70,
+                80,
+                90
+              ],
+              "single|play": [
+                80
+              ],
+              "row|play": [
+                80
+              ],
+              "single|barcelona": [
+                80
+              ],
+              "row|barcelona": [
+                80
+              ],
+              "pair|barcelona": [
+                120
+              ],
+              "bench|barcelona": [
+                138
+              ],
+              "single|gesher": [
+                80
+              ],
+              "row|gesher": [
+                80
+              ],
+              "pair|gesher": [
+                118,
+                138
+              ],
+              "bench|gesher": [
+                118,
+                138
+              ],
+              "single|spider": [
+                70,
+                80
+              ],
+              "row|spider": [
+                70,
+                80
+              ],
+              "bench|spider": [
+                118,
+                138
+              ],
+              "single|electric": [
+                60,
+                70,
+                80
+              ],
+              "row|electric": [
+                60,
+                70,
+                80
+              ],
+              "single|wood": [
+                60,
+                70,
+                80
+              ],
+              "row|wood": [
+                60,
+                70,
+                80
+              ],
+              "bench|wood": [
+                118,
+                138
+              ],
+              "single|trapez": [
+                60,
+                70,
+                80
+              ],
+              "row|trapez": [
+                60,
+                70,
+                80
+              ],
+              "pair|trapez": [
+                118,
+                138
+              ],
+              "bench|trapez": [
+                118,
+                138
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "top",
+      "title": "פלטה",
+      "controls": [
+        {
+          "type": "seg",
+          "key": "top",
+          "label": "סוג פלטה",
+          "layout": "list",
+          "options": [
+            {
+              "v": "none",
+              "label": "ללא פלטה (שלד בלבד)"
+            },
+            {
+              "v": "m28",
+              "label": "מלמין 28 מ״מ, קנט ישר"
+            },
+            {
+              "v": "m17",
+              "label": "מלמין 17 מ״מ, קנט ישר"
+            },
+            {
+              "v": "b24",
+              "label": "מלמין 24 מ״מ, קנט משופע"
+            },
+            {
+              "v": "f28",
+              "label": "סנדוויץ׳ פורמייקה 28 מ״מ"
+            },
+            {
+              "v": "mdf28",
+              "label": "MDF פורמייקה 28 מ״מ, קנט אפוקסי"
+            },
+            {
+              "v": "v30",
+              "label": "MDF פורניר 30 מ״מ, קנט משופע"
+            },
+            {
+              "v": "m40",
+              "label": "פלטה 40 מ״מ, קנט ישר"
+            }
+          ]
+        },
+        {
+          "type": "swatch",
+          "key": "decor",
+          "label": "גימור",
+          "catalog": "decors",
+          "style": "decor",
+          "out": "{he}",
+          "showWhen": {
+            "top": [
+              "m28",
+              "m17",
+              "b24",
+              "f28",
+              "mdf28",
+              "v30",
+              "m40"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "color",
+      "title": "צבע שלד",
+      "controls": [
+        {
+          "type": "swatch",
+          "key": "fcolor",
+          "label": "צבע",
+          "catalog": "frame-colors",
+          "style": "ral",
+          "out": "RAL {id} · {he}"
+        },
+        {
+          "type": "toggle",
+          "key": "nickel",
+          "title": "גוון ניקל טבעי",
+          "sub": "גימור ניקל לרגלי הספיידר, במקום צבע RAL",
+          "showWhen": {
+            "frame": "spider"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extra",
+      "title": "תוספות",
+      "controls": [
+        {
+          "type": "toggle",
+          "key": "holes",
+          "title": "פתחי כבלים CNC",
+          "sub": "פתח לכל פלטה. אפשר להסיר",
+          "showWhen": {
+            "top": [
+              "m28",
+              "m17",
+              "b24",
+              "f28",
+              "mdf28",
+              "v30",
+              "m40"
+            ]
+          },
+          "priceSub": " · כלול במחיר"
+        },
+        {
+          "type": "toggle",
+          "key": "pbox",
+          "title": "תיבת חשמל ו-USB עגולה",
+          "sub": "תיבה אינטגרלית בפתח הכבלים",
+          "showWhen": {
+            "top": [
+              "m28",
+              "m17",
+              "b24",
+              "f28",
+              "mdf28",
+              "v30",
+              "m40"
+            ],
+            "holes": true
+          },
+          "priceSub": " · תוספת 280 ₪"
+        },
+        {
+          "type": "toggle",
+          "key": "tray",
+          "title": "תעלת תקשורת",
+          "sub": "תעלה לכבלים מתחת לפלטה",
+          "showWhen": {
+            "frame": [
+              "intel",
+              "rose",
+              "lotus",
+              "x",
+              "verona",
+              "latte",
+              "wood",
+              "arco",
+              "quadro",
+              "joy-open",
+              "joy-closed",
+              "bari",
+              "venice",
+              "play",
+              "barcelona",
+              "gesher",
+              "spider",
+              "trapez"
+            ]
+          }
+        },
+        {
+          "type": "toggle",
+          "key": "modesty",
+          "title": "סינר צניעות אלומיניום מחורר",
+          "sub": "פאנל מחורר מתחת לפלטה, בצד הרחוק מהיושב",
+          "showWhen": {
+            "frame": "play",
+            "layout": [
+              "single",
+              "row"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "pricing": {
+    "viaServer": true,
+    "label": "מחיר",
+    "currency": "₪",
+    "note": "כולל מע״מ, לא כולל הובלה והרכבה"
+  }
+}
