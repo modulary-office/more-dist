@@ -9,7 +9,7 @@
    Data: catalogs/decors.json of the configurator (126 shades, photos in catalogs/makor/). */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 
-const DEFAULT_DATA = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/catalogs/';
+const DEFAULT_DATA = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/catalogs/';
 const FIN = {
   smooth: { he: 'חלק', line: 'משטח חלק ואחיד, ללא מרקם.' },
   forest: { he: 'יער', line: 'טקסטורת עץ אמיתי: נקבוביות וסיבים לאורך הלוח, מורגשים במגע.' },

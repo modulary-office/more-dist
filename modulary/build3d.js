@@ -1,7 +1,7 @@
 /* MODULARY / MORE – "בונים בתלת־ממד": one page, every configurator product.
    Loads the shared MORE configurator engine (pinned commit) and swaps products with ?p=<id>.
    #mb3d data attributes: data-quote (contact URL), data-brand (title suffix), data-prices="on" to show list prices. */
-const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/dist/';
+const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/dist/';
 const GROUPS = [
   ['שולחנות', [['office-desk', 'שולחן עבודה'], ['manager-desk', 'שולחן מנהל'], ['desk-frame', 'שלד לשולחן'], ['meeting-table', 'שולחן ישיבות']]],
   ['עמדות עבודה', [['bench-desk', 'עמדות משותפות'], ['duo-bench', 'Duo Bench עם מחיצות']]],
@@ -22,8 +22,8 @@ const DESKS = [['venice', 'ונציה', 'm6810', '9005'], ['spider', 'ספייד
 /* the reception counter, one card per look. A card opens the counter builder with that look fixed (?p=counter&look=<look>); the pictures come with the engine */
 const LOOKS = [['berlin', 'Berlin'], ['milano', 'Milano'], ['paris', 'Paris'], ['vienna', 'Vienna'], ['brooklyn', 'Brooklyn'], ['chicago', 'Chicago'], ['london', 'London'], ['boston', 'Boston']];
 /* the explainer film at the top of the builder page follows the category: [film, seconds, what is seen]. The films are served from a fixed commit */
-const FILM_AT = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/modulary/film3d/modulary-3d-';
-const FILM_NEW = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/modulary/film3d/modulary-3d-';
+const FILM_AT = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/modulary/film3d/modulary-3d-';
+const FILM_NEW = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/modulary/film3d/modulary-3d-';
 const FILMS = {
   'שולחנות': ['desks', 'שולחן עבודה: מחליפים רגליים, מידה וגוון, ורואים את המידות ואיך הוא בנוי.'],
   'עמדות עבודה': ['workstations', 'עמדות עבודה משותפות: מחליפים שלד, מוסיפים מחיצה אקוסטית על השולחן בגובה 40 ס״מ, רואים עם כיסאות ובלי, ואחריהן Duo Bench.', FILM_NEW],
@@ -54,13 +54,13 @@ if (host) {
   const desk = deskMode && id === 'office-desk' ? (DESKS.find(d => d[0] === qd) || (/cfg=/.test(location.hash) ? null : DESKS[0])) : null;
   const look = id === 'counter' ? LOOKS.find(l => l[0] === qs.get('look')) || null : null, lookMode = ALL.includes('counter');
   const name = desk ? 'שולחן ' + desk[1] : look ? 'דלפק קבלה ' + look[1] : GROUPS.flatMap(g => g[1]).find(p => p[0] === id)[1];
-  const img = f => 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/modulary/desks/' + f + '.webp';   /* the desk pictures live at a fixed commit of the site-assets branch */
+  const img = f => 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/modulary/desks/' + f + '.webp';   /* the desk pictures live at a fixed commit of the site-assets branch */
   /* every product is a card with its picture (from the 3D engine, transparent). A card switches the builder below in place; on the full builder
      page choosing a category also opens its first product, so the click visibly does something, and each category links to its own page. */
   /* pictures from a fixed version of this branch: the CDN stops serving new files once the branch is over 50 MB */
   /* a product added after that version keeps its picture with the engine, which the CDN serves */
-  const PIC2 = { 'logo-sign': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/products/thumbs/logo-sign.webp', 'cabinet-custom': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/products/thumbs/cabinet-custom.webp' };
-  const pimg = pid => PIC2[pid] || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@__COMMIT__/modulary/thumbs/' + pid + '.webp';
+  const PIC2 = { 'logo-sign': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/products/thumbs/logo-sign.webp', 'cabinet-custom': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/products/thumbs/cabinet-custom.webp' };
+  const pimg = pid => PIC2[pid] || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@d426f036b1484c6c3335a6cbdbeeb6fd750256db/modulary/thumbs/' + pid + '.webp';
   const cards = ps => `<div class="mb3d-cards">${ps.map(([pid, he]) => `<a class="mb3d-card" data-pid="${pid}" href="?p=${pid}#mb3d-build"${pid === id && !desk ? ' aria-current="page"' : ''}><img src="${pimg(pid)}" alt="${he}" width="480" height="360" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div>`;
   const CATPAGE = BRAND === 'מודולרי' && !want.length ? { 'שולחנות': '/שולחנות/', 'עמדות עבודה': '/open-space/', 'מחיצות Open Space': '/open-space/', 'ארונות ואחסון': '/פתרונות-אחסון/', 'קונסולות וספריות מתכת': '/פתרונות-אחסון/', 'דלפקים': '/נגרות-אמן/', 'מטבחים': '/נגרות-אמן/', 'ספות וישיבה': '/המתנה-ואירוח/', 'כורסאות': '/המתנה-ואירוח/', 'הדומים': '/המתנה-ואירוח/' } : {};
   const CATNAME = { 'דלפקים': 'נגרות אמן', 'מטבחים': 'נגרות אמן' };
