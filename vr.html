@@ -1,0 +1,27 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>MODULARY – בדיקת VR (פנימי)</title>
+<link rel="stylesheet" href="dist-vr/mrcfg.min.css"><link rel="stylesheet" href="dist-vr/planner.min.css">
+<style>html,body{margin:0;height:100%}body{height:100vh}</style></head>
+<body><script type="module">
+// internal test page for the VR mode: turns the flag on, mounts the planner, and with ?demo=1 builds a sample floor (no customer data)
+const q = new URLSearchParams(location.search);
+if (!q.get('vr')) { q.set('vr', '1'); history.replaceState(null, '', location.pathname + '?' + q); }
+const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
+await import('./dist-vr/planner.min.js');
+if (q.get('demo')) {
+  const wait = ms => new Promise(r => setTimeout(r, ms)); let M; for (let i = 0; i < 100 && !(M = (document.querySelector('.mpl') || {})._mpl); i++) await wait(100);
+  await wait(800);   // let a saved plan from an earlier visit load first, then replace it
+  const c = document.createElement('canvas'); c.width = 1800; c.height = 1200; const g = c.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, 1800, 1200); g.strokeStyle = '#222'; g.lineWidth = 4; g.strokeRect(10, 10, 1780, 1180);
+  g.beginPath(); g.moveTo(1150, 10); g.lineTo(1150, 520); g.moveTo(1150, 660); g.lineTo(1150, 760); g.lineTo(1790, 760); g.stroke();
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  await M.loadFile(new File([blob], 'demo-floor.png', { type: 'image/png' })); M.setScale(.01, false);   // 18 × 12 m
+  const def = async p => (await (await fetch('./products/' + p + '.json')).json()).defaults || {};
+  const dd = await def('office-desk'), mt = await def('meeting-table'), cb = await def('cabinet-tall');
+  for (const x of [220, 380, 540, 700, 860]) for (const y of [260, 420, 760, 920]) await M.addState('office-desk', dd, x, y);
+  await M.addState('meeting-table', mt, 1470, 380);
+  for (const y of [860, 960, 1060]) await M.addState('cabinet-tall', cb, 1730, y);
+  M.data.walls = { walls: [{ o: [[0, 0], [1800, 0], [1800, 1200], [0, 1200]], h: [[[15, 15], [1785, 15], [1785, 1185], [15, 1185]]] }, { o: [[1144, 15], [1156, 15], [1156, 520], [1144, 520]], h: [] }, { o: [[1144, 660], [1156, 660], [1156, 766], [1144, 766]], h: [] }, { o: [[1156, 754], [1785, 754], [1785, 766], [1156, 766]], h: [] }], glass: [] };
+  M.lookSet('floor', 'oak'); await wait(1500); const b = document.querySelector('[data-v="3d"]'); b && b.click();
+}
+</script></body></html>
