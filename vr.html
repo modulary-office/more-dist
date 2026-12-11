@@ -1,13 +1,13 @@
 <!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>MODULARY – בדיקת VR (פנימי)</title>
-<link rel="stylesheet" href="dist-vr/mrcfg.min.css?v=5"><link rel="stylesheet" href="dist-vr/planner.min.css?v=5">
+<link rel="stylesheet" href="dist-vr/mrcfg.min.css?v=6"><link rel="stylesheet" href="dist-vr/planner.min.css?v=6">
 <style>html,body{margin:0;height:100%}body{height:100vh}</style></head>
 <body><script type="module">
 // internal test page for the VR mode: turns the flag on, mounts the planner, and with ?demo=1 builds a sample floor (no customer data)
 const q = new URLSearchParams(location.search);
 if (!q.get('vr')) { q.set('vr', '1'); history.replaceState(null, '', location.pathname + '?' + q); }
 const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
-await import('./dist-vr/planner.min.js?v=5');
+await import('./dist-vr/planner.min.js?v=6');
 if (q.get('demo')) {
   const wait = ms => new Promise(r => setTimeout(r, ms)); let M; for (let i = 0; i < 100 && !(M = (document.querySelector('.mpl') || {})._mpl); i++) await wait(100);
   await wait(800);   // let a saved plan from an earlier visit load first, then replace it
