@@ -1,0 +1,18 @@
+{
+  "id": "plant",
+  "name": "צמחייה",
+  "family": "plant",
+  "codePrefix": "PL",
+  "subtitle": "צמחייה להמחשת החלל: עציץ על הרצפה, או אדנית על ארון בגובה 90 לאורך קיר או בין אזורים.",
+  "note": "להמחשה בלבד, אינה חלק מההזמנה.",
+  "defaults": { "kind": "pot", "size": "s", "pot": "white", "w": 120, "body": "black" },
+  "sections": [
+    { "id": "kind", "title": "סוג", "controls": [
+      { "type": "seg", "key": "kind", "label": "סוג", "options": [ { "v": "pot", "label": "עציץ" }, { "v": "planter", "label": "אדנית על ארון" } ] },
+      { "type": "seg", "key": "size", "label": "גודל העציץ", "showWhen": { "kind": "pot" }, "options": [ { "v": "s", "label": "קטן" }, { "v": "l", "label": "גדול" } ] },
+      { "type": "seg", "key": "w", "label": "אורך האדנית", "num": true, "showWhen": { "kind": "planter" }, "options": [ { "v": 80, "label": "80" }, { "v": 120, "label": "120" }, { "v": 160, "label": "160" }, { "v": 200, "label": "200" } ] } ] },
+    { "id": "look", "title": "גוון", "controls": [
+      { "type": "seg", "key": "pot", "label": "גוון הכלי", "showWhen": { "kind": "pot" }, "options": [ { "v": "white", "label": "לבן" }, { "v": "black", "label": "שחור" }, { "v": "clay", "label": "טרקוטה" }, { "v": "concrete", "label": "בטון" } ] },
+      { "type": "seg", "key": "body", "label": "גוון הארון", "showWhen": { "kind": "planter" }, "options": [ { "v": "black", "label": "שחור" }, { "v": "oak", "label": "אלון" }, { "v": "white", "label": "לבן" }, { "v": "grey", "label": "אפור" } ] } ] }
+  ]
+}
