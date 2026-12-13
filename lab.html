@@ -1,3 +1,20 @@
 <!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>MODULARY – REALISM LAB (פנימי)</title><style>html,body{margin:0;height:100%;background:#0c0d0f;overflow:hidden}canvas{display:block;touch-action:none}</style></head>
-<body><script type="module">await import('./dist-vr/lab.min.js?v=1');</script></body></html>
+<title>MODULARY – REALISM LAB (פנימי)</title>
+<style>html,body{margin:0;height:100%;background:#0c0d0f;overflow:hidden;font-family:Heebo,system-ui,Arial,sans-serif}canvas{display:block;touch-action:none}
+#lab-load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;opacity:.75;font-size:16px}
+#lab-fail{position:fixed;inset:0;display:none;background:#0c0d0f center/cover no-repeat;z-index:20}
+#lab-fail .box{position:absolute;inset-inline:16px;bottom:16px;max-width:560px;margin-inline:auto;background:rgba(25,25,27,.86);color:#fff;border-radius:16px;padding:18px 20px;line-height:1.6}
+#lab-fail .tag{position:absolute;top:16px;inset-inline-start:16px;background:#D9B52C;color:#191919;font-weight:600;border-radius:10px;padding:6px 12px}
+#lab-fail button,#lab-fail a{display:inline-block;min-height:44px;line-height:44px;padding:0 18px;margin:10px 0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:inherit;text-decoration:none;cursor:pointer}
+#lab-fail button{background:#D9B52C;color:#191919;border-color:#D9B52C;font-weight:600}</style></head>
+<body><div id="lab-load">טוען את המעבדה…</div>
+<div id="lab-fail" role="alert"><div class="tag">תצוגה מקדימה</div><div class="box"><b id="lab-why"></b><div id="lab-text"></div><button type="button" onclick="location.reload()">ניסיון חוזר</button><a href="vr.html">חזרה לתכנון</a></div></div>
+<script>
+/* when the 3D view cannot run (no WebGL, the graphics context was lost, or the page's code did not load) a stored picture taken from the lab itself is shown, marked as a preview */
+window.labFail = function (why) { var f = document.getElementById('lab-fail'), T = { nogl: ['התצוגה התלת־ממדית אינה זמינה בדפדפן הזה', 'מוצגת תמונה שמורה שצולמה מתוך המעבדה. כדי לראות את החדר בתלת־ממד פתחו את הדף בדפדפן עדכני עם האצת גרפיקה, או בדפדפן של המשקפיים.'], lost: ['התצוגה התלת־ממדית נעצרה', 'המכשיר שחרר את זיכרון הגרפיקה. ניסיון חוזר טוען את המעבדה מחדש; אפשר גם לבחור ברמת Performance.'], load: ['המעבדה לא נטענה', 'קובץ של הדף לא הגיע. בדקו את החיבור ונסו שוב.'] }[why] || ['המעבדה לא נטענה', ''];
+  document.getElementById('lab-why').textContent = T[0]; document.getElementById('lab-text').textContent = T[1]; f.style.backgroundImage = 'url(lab-preview.jpg)'; f.style.display = 'block'; document.getElementById('lab-load').style.display = 'none'; };
+(function () { try { var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return window.labFail('nogl'); } catch (e) { return window.labFail('nogl'); } })();
+</script>
+<script type="module">
+if (document.getElementById('lab-fail').style.display !== 'block') { try { await import('./dist-vr/lab.min.js?v=2'); document.getElementById('lab-load').style.display = 'none'; } catch (e) { console.error(e); if (document.getElementById('lab-fail').style.display !== 'block') window.labFail('load'); } }
+</script></body></html>
