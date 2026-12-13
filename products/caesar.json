@@ -1,0 +1,12 @@
+{
+  "id": "caesar",
+  "name": "כיסא סיזר",
+  "family": "caesar",
+  "codePrefix": "CZ",
+  "subtitle": "כיסא אורח עם ידיות: שלדת צינור מתכת שחורה על 4 רגליים, מושב וגב מרופדים ב־PU (דמוי עור) עם תפרים לאורך. בלי גלגלים.",
+  "note": "הגוונים במסך להמחשה.",
+  "defaults": { "color": "camel" },
+  "sections": [
+    { "id": "color", "title": "ריפוד", "controls": [ { "type": "seg", "key": "color", "label": "צבע הריפוד (PU, דמוי עור)", "options": [ { "v": "camel", "label": "קאמל" }, { "v": "grey", "label": "אפור" }, { "v": "black", "label": "שחור" } ] } ] }
+  ]
+}
