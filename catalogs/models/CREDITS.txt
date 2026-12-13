@@ -1,0 +1,2 @@
+Plant models: Poly Haven (polyhaven.com), CC0 – potted_plant_02 (about 70k triangles), potted_plant_04 (about 9k triangles); glTF with 1k textures.
+Used in the REALISM LAB only, near the viewer, at High Quality and Ultra; the engine's own simple plant stands in at a distance and at Performance.

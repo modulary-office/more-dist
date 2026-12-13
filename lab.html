@@ -16,5 +16,5 @@ window.labFail = function (why) { var f = document.getElementById('lab-fail'), T
 (function () { try { var c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) return window.labFail('nogl'); } catch (e) { return window.labFail('nogl'); } })();
 </script>
 <script type="module">
-if (document.getElementById('lab-fail').style.display !== 'block') { try { await import('./dist-vr/lab.min.js?v=2'); document.getElementById('lab-load').style.display = 'none'; } catch (e) { console.error(e); if (document.getElementById('lab-fail').style.display !== 'block') window.labFail('load'); } }
+if (document.getElementById('lab-fail').style.display !== 'block') { try { await import('./dist-vr/lab.min.js?v=3'); document.getElementById('lab-load').style.display = 'none'; } catch (e) { console.error(e); if (document.getElementById('lab-fail').style.display !== 'block') window.labFail('load'); } }
 </script></body></html>
