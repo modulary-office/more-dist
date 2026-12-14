@@ -1,0 +1,13 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141416">
+<title>MODULARY SPACE</title>
+<link rel="preload" as="image" href="home/web/hero.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="dist-vr/mrcfg.min.css?v=32"><link rel="stylesheet" href="dist-vr/planner.min.css?v=32">
+<style>html,body{margin:0;height:100%;background:#141416;overscroll-behavior:none}body{min-height:100vh;display:flex;flex-direction:column}#mplan-mount{flex:1;min-height:0;background:#fff}</style></head>
+<body><script src="./sea-assets.js"></script><script src="./city-v4.js"></script><script type="module">
+const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', '1'); history.replaceState(null, '', location.pathname + '?' + q); }
+const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
+/* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
+const hero = new Promise(r => { addEventListener('mhome-hero', r, { once: true }); setTimeout(r, 1500); });
+await import('./dist-vr/home35.js?v=35'); await hero; await import('./dist-vr/planner36.js?v=36');
+</script></body></html>
