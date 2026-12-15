@@ -9,5 +9,5 @@ const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', 
 const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
 /* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
 const hero = new Promise(r => { addEventListener('mhome-hero', r, { once: true }); setTimeout(r, 1500); });
-await import('./dist-vr/home35.js?v=35'); await hero; await import('./dist-vr/planner39.js?v=39');
+await import('./dist-vr/home35.js?v=35'); await hero; await import('./dist-vr/planner40.js?v=40');
 </script></body></html>
