@@ -3,8 +3,8 @@
 <link rel="preload" as="image" href="home/web/hero.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="dist-vr/mrcfg.min.css?v=32"><link rel="stylesheet" href="dist-vr/planner.min.css?v=32">
-<style>html,body{margin:0;height:100%;background:#141416;overscroll-behavior:none}body{min-height:100vh;display:flex;flex-direction:column}#mplan-mount{flex:1;min-height:0;background:#fff}</style></head>
-<body><script src="./sea-assets.js"></script><script src="./city-v4.js"></script><script type="module">
+<style>html,body{margin:0;height:100%;background:#141416;overscroll-behavior:none}body{min-height:100vh;display:flex;flex-direction:column}#mplan-mount{flex:1;min-height:0;background:#fff}</style><link rel="preload" href="catalogs/brand/modulary.png" as="image"></head>
+<body><script defer src="./dist-vr/entrance50.js?v=50"></script><script src="./sea-assets.js"></script><script src="./city-v4.js"></script><script type="module">
 const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', '1'); history.replaceState(null, '', location.pathname + '?' + q); }
 const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
 /* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
