@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>MODULARY · 3D</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#090a0c;display:grid;place-items:center;height:100dvh;color:white;font:16px Arial}main{width:min(100vw,177.77778dvh);aspect-ratio:16/9;position:relative}canvas{display:block;width:100%}button{position:absolute;left:2%;bottom:3%;width:clamp(32px,5vw,55px);aspect-ratio:1;border-radius:50%;border:1px solid #fff7;background:#101319ab;color:white;cursor:pointer;font-size:clamp(13px,1.6vw,19px)}button:hover{color:#ffd42b}p{position:absolute;top:44%;width:100%;text-align:center;color:#efcf6a;margin:0}</style>
+<main><canvas role="img" aria-label="הדגמת תלת־ממד של מודולרי"></canvas><p>טוענים את ההדגמה…</p><button hidden aria-label="עצירה">Ⅱ</button></main>
+<script type="module">
+const label=document.querySelector('p'),vr=new URLSearchParams(location.search).get('demo')==='vr'
+document.title=vr?'MODULARY · GENESIS':'MODULARY · 3D'
+import('./film54.js?v=54').catch(async()=>{
+ try{
+ const frames=await (await fetch(vr?'vr.json':'product.json')).json()
+ const still=new Image(),next=document.querySelector('button')
+ still.style.width='100%';still.alt=vr?'הדגמת סיור בחדר ישיבות':'הרכבת שולחן ישיבות'
+ let i=0
+ still.src=frames[i];await still.decode()
+ document.querySelector('canvas').replaceWith(still);label.hidden=true
+ next.hidden=false;next.textContent='←';next.setAttribute('aria-label','לתמונה הבאה')
+ next.onclick=()=>still.src=frames[++i%frames.length]
+ }catch{label.textContent='לא ניתן להציג את ההדגמה בדפדפן הזה'}
+})
+</script></html>
