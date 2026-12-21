@@ -9,17 +9,80 @@ const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', 
 const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
 /* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
 
+// VR catalogue presentation only. The shared product definitions remain untouched.
+{
+ const root=new URL('./',location.href)
+ const get=window.fetch.bind(window)
+ const priority={'manager-desk':['top','decor'],'office-desk':['top','decor'],'meeting-table':['top','decor'],counter:['finish','face'],'cabinet-low':['finish','face'],kitchenette:['finish','face'],'partition-frameless':['finish','fab'],'metal-shelf':['shelf','decor'],'quiet-pod':['shell','ext'],panda:['fabric','f_'],hofi:['fabric','f_'],joyce:['fabric','f_'],'onem-d80':['fabric','f_']}
+ const json=data=>new Response(JSON.stringify(data),{headers:{'Content-Type':'application/json'}})
+ const path=name=>new URL(name,root).pathname
+ const products=new Map(Object.keys(priority).map(id=>[path('products/'+id+'.json'),id]))
+ const fabrics=path('catalogs/upholstery.json'), backs=path('catalogs/panda-backs64.json')
+ function first(list,fn){const i=list.findIndex(fn);if(i>0)list.unshift(list.splice(i,1)[0])}
+ window.fetch=async function(input,init){
+  const url=new URL(input?.url||input,location.href),name=url.pathname
+  if(url.origin!==root.origin||(init?.method||input?.method||'GET')!=='GET'||(!products.has(name)&&name!==fabrics&&name!==backs))return get(input,init)
+  if(name===backs){
+   const source=await get(fabrics,{cache:'force-cache'})
+   if(!source.ok)return source
+   const data=await source.json()
+   const items=data.items.map(x=>({...x,id:'back='+x.id,thumb:x.tex?'upholstery/'+x.tex:x.thumb}))
+   items.sort((a,b)=>Number(b.col==='solly')-Number(a.col==='solly'))
+   return json({items})
+  }
+  const res=await get(input,init)
+  if(!res.ok)return res
+  const data=await res.json()
+  if(name===fabrics){
+   for(const x of data.items)if(x.tex&&!x.thumb)x.thumb='upholstery/'+x.tex
+   return json(data)
+  }
+  const id=products.get(name),[group,key]=priority[id]
+  const section=data.sections?.find(s=>s.id===group)
+  if(!section)return json(data)
+  first(data.sections,s=>s===section)
+  section.title=group==='fabric'?'בחירת בד':group==='top'?'גוון ופלטה':group==='finish'?'גוונים וגימור':section.title
+  const controls=section.controls
+  if(group==='fabric'){
+   const sw=controls.filter(c=>c.key.startsWith('f_'))
+   const other=controls.filter(c=>!sw.includes(c))
+   if(id==='panda'){
+    const mode=other.find(c=>c.key==='pmode')
+    if(mode){mode.label='שילוב בדים';mode.options=[{v:'all',label:'בד אחיד'},{v:'part',label:'מושב וגב בנפרד'}]}
+    for(const c of sw)c.label='בד מושב · '+c.key.slice(2)
+    section.controls=[...sw,{type:'swatch',key:'pmap',label:'בד גב',catalog:'panda-backs64',showWhen:{pmode:'part'}},...other]
+   }else section.controls=[...sw,...other]
+  }else first(controls,c=>c.key===key)
+  return json(data)
+ }
+}
+
 // Default demonstration only. Keep the original home, film, project and model selectors.
 {
  const planner=()=>document.querySelector('.mpl')?._mpl
  const wait=ms=>new Promise(r=>setTimeout(r,ms))
  const attached=new WeakSet()
  function entry(p){
-   const button=p.vr()?.button
+   const xr=p.vr(),button=xr?.button
    if(!button||attached.has(button))return
    attached.add(button)
    button.addEventListener('click',()=>{
-     if(p.data.podcast63)Object.assign(p.cam,{tx:.42,tz:-8.15,th:-2.32})
+     const d=p.data
+     if(!d.podcast63||d.officeRev!==64||d.iw!==3020||d.ih!==2180)return
+     const yaw=Math.PI
+     Object.assign(p.cam,{tx:.30,tz:-9.78,th:yaw})
+     // Align with the user's forward direction only on arrival.
+     let ticks=0
+     const t=setInterval(()=>{
+       if(++ticks>300||p.data!==d){clearInterval(t);return}
+       const h=xr.head,g=xr.rig
+       if(!xr.active()||!h||!g?.parent||h.position.y<.25)return
+       clearInterval(t)
+       const forward=h.position.clone().set(0,0,-1).applyQuaternion(h.quaternion)
+       const a=yaw-Math.atan2(-forward.x,-forward.z)
+       const offset=h.position.clone().applyAxisAngle(forward.set(0,1,0),a)
+       g.rotation.y=a;g.position.x=.30-offset.x;g.position.z=-9.78-offset.z
+     },40)
    },true)
  }
  let busy=false
@@ -49,15 +112,17 @@ const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.app
      await p.restored32
      entry(p)
      const current=p.data,hasPlan=!!(current.iw||current.items?.length)
+     const previous=current.podcast63&&current.iw===3020&&current.ih===1820&&current.items.some(i=>i.id?.startsWith('studio63-'))
+     const demo=previous||(current.podcast63&&current.officeRev===64&&current.iw===3020&&current.ih===2180)
      const originalStudio=current.look?.studio32&&current.iw===600&&current.ih===800
-     if(hasPlan&&!current.podcast63&&!state.picked&&home.state().mine){
+     if(hasPlan&&!demo&&!state.picked&&home.state().mine){
        box.close()
        await home.enterTour()
        return
      }
-     const otherSample=hasPlan&&!current.podcast63&&!originalStudio&&!state.picked
-     if(!otherSample&&(!current.podcast63||!current.items.length||p.models()!==current.items.length)){
-       const r=await fetch('./studio63.json')
+     const otherSample=hasPlan&&!demo&&!originalStudio&&!state.picked
+     if(!otherSample&&(previous||!demo||!current.items.length||p.models()!==current.items.length)){
+       const r=await fetch('./studio64.json')
        if(!r.ok)throw Error('office')
        const data=await r.json()
        if(!data.podcast63||data.items?.length!==103)throw Error('invalid')
@@ -66,6 +131,24 @@ const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.app
        const meter=box.querySelector('progress')
        meter.max=data.items.length
        timer=setInterval(()=>{meter.value=p.models();box.querySelector('span').textContent='טוענים את המשרד · '+meter.value+' / '+meter.max},180)
+       if(previous){
+         // Retain placements and customer edits while extending the plan to the north.
+         data.items=current.items.map(item=>{
+           const i=structuredClone(item)
+           i.py+=360
+           if(i.product==='panda'&&i.state.pmode==='all'&&i.state.fcol==='solly'&&i.state.f_solly==='solly-6'){
+             i.state.pmode='part';i.state.pmap=i.n===84?'back=solly-4':'back=solly-17'
+           }
+           return i
+         })
+         data.seq=current.seq
+         data.look={...data.look,...current.look,lines:'on'}
+         if(current.walls?.walls&&current.walls?.glass){
+           const shift=poly=>({...poly,o:poly.o.map(([x,y])=>[x,y+360]),h:(poly.h||[]).map(r=>r.map(([x,y])=>[x,y+360]))})
+           data.walls.walls=[...current.walls.walls.map(shift),...data.walls.walls.slice(-3)]
+           data.walls.glass=[...current.walls.glass.map(shift),...data.walls.glass.slice(-1)]
+         }
+       }
        await p.install34(data)
        if(p.models()!==data.items.length)throw Error('models')
      }
@@ -91,7 +174,6 @@ const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.app
    }
  },true)
 }
-
 const hero = new Promise(r => { addEventListener('mhome-hero', r, { once: true }); setTimeout(r, 1500); });
 await import('./dist-vr/home44.js?v=44'); import('./dist-vr/home53.js?v=53').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner60.js?v=60');
 </script></body></html>
