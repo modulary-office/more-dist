@@ -1,6 +1,6 @@
 <!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MODULARY | המנוע התלת־ממדי בדף הבית</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="./dist-builder/mrcfg.min.css?v=11">
+<link rel="stylesheet" href="./dist-builder/mrcfg.min.css?v=12">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;font-family:Heebo,system-ui,Arial,sans-serif;color:#1C1C1A;overflow:hidden}
 body{display:flex;flex-direction:column;gap:8px}
@@ -11,6 +11,7 @@ body{display:flex;flex-direction:column;gap:8px}
 /* only the live view of the builder is shown here; its panels stay in the page and are worked from the buttons below */
 #mrcfg-mount #mrcfg{position:absolute!important;inset:0;margin:0!important;padding:0!important;max-width:none!important;background:none!important}
 #mrcfg .mrc-wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.mrc-pip{display:none!important}
 #mrcfg .mrc-panel,#mrcfg .mrc-tools,#mrcfg .mrc-badge,#mrcfg .mrc-dimtag,#mrcfg .mrc-bar,#mrcfg .mrc-pip,#mrcfg .mrc-hot,#mrcfg .mrc-hint,#mrcfg .mrc-wrap>:not(.mrc-stage){display:none!important}
 #mrcfg .mrc-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;border-radius:18px!important;touch-action:pan-y!important}
 #mrcfg .mrc-stage canvas{touch-action:pan-y!important}
@@ -27,7 +28,7 @@ button:focus-visible,.go:focus-visible{outline:3px solid #1a56db;outline-offset:
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <div class="tabs" role="group" aria-label="בחירת מוצר"></div>
-<div id="mrcfg-mount" data-rev="11" data-product="office-desk"></div>
+<div id="mrcfg-mount" data-rev="12" data-product="office-desk"></div>
 <div class="opts"><div class="sw" role="group" aria-label="בחירת גוון"></div><a class="go" target="_top" href="https://modulary.co.il/build-3d/">לבנות את שלכם</a></div>
 <script type="module">
 /* the 3D engine at the top of the site's home page (owner, 22.12.2026): the live view, four products, a few shades, and on to the full builder with what was chosen */
@@ -43,6 +44,6 @@ const swatches = async () => { const t = ++turn; let g = null; for (let i = 0; i
 P.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.p = p[0]; b.textContent = p[1]; b.onclick = async () => { if (cur === p || !window.MRCFG) return; cur = p; sw.innerHTML = ''; mark(); say('home3d_product', { product: p[0] }); await window.MRCFG.load(p[0]); swatches(); }; tabs.append(b); }); mark();
 const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'גררו כדי לסובב'; m.append(hint);
 let used = false; m.addEventListener('pointerdown', () => { hint.classList.add('off'); if (!used) { used = true; say('home3d_turn', {}); } }); go.addEventListener('click', () => { link(); say('home3d_build', { product: cur[0] }); });
-const start = async () => { await import('./dist-builder/mrcfg.min.js?v=11'); await swatches(); m.append(hint); };
+const start = async () => { await import('./dist-builder/mrcfg.min.js?v=12'); await swatches(); m.append(hint); };
 const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '300px' }); io.observe(m);
 </script></body></html>
