@@ -69,10 +69,6 @@
         "he": "ברצלונה",
         "type": "aframe"
       },
-      "gesher": {
-        "he": "גשר",
-        "type": "bow"
-      },
       "spider": {
         "he": "ספיידר",
         "type": "spider"
@@ -140,7 +136,7 @@
     "ret": "attached"
   },
   "defaults": {
-    "frame": "intel",
+    "frame": "rose",
     "layout": "single",
     "n": 2,
     "w": 160,
@@ -189,10 +185,6 @@
           "layout": "wrap",
           "options": [
             {
-              "v": "intel",
-              "label": "אינטל"
-            },
-            {
               "v": "rose",
               "label": "רוז"
             },
@@ -203,6 +195,14 @@
             {
               "v": "x",
               "label": "איקס"
+            },
+            {
+              "v": "trapez",
+              "label": "טרפז"
+            },
+            {
+              "v": "venice",
+              "label": "ונציה"
             },
             {
               "v": "verona",
@@ -217,16 +217,16 @@
               "label": "עץ"
             },
             {
-              "v": "trapez",
-              "label": "טרפז"
-            },
-            {
               "v": "arco",
               "label": "ארקו"
             },
             {
               "v": "quadro",
               "label": "קואדרו"
+            },
+            {
+              "v": "intel",
+              "label": "אינטל"
             },
             {
               "v": "joy-open",
@@ -241,20 +241,12 @@
               "label": "בארי"
             },
             {
-              "v": "venice",
-              "label": "ונציה"
-            },
-            {
               "v": "play",
               "label": "FLY"
             },
             {
               "v": "barcelona",
               "label": "ברצלונה"
-            },
-            {
-              "v": "gesher",
-              "label": "גשר"
             },
             {
               "v": "spider",
@@ -548,24 +540,6 @@
                 }
               ],
               "barcelona": [
-                {
-                  "v": "single",
-                  "label": "שולחן יחיד"
-                },
-                {
-                  "v": "row",
-                  "label": "שורת שולחנות"
-                },
-                {
-                  "v": "pair",
-                  "label": "זוג שולחנות מול מול"
-                },
-                {
-                  "v": "bench",
-                  "label": "בנץ׳ ארבע עמדות"
-                }
-              ],
-              "gesher": [
                 {
                   "v": "single",
                   "label": "שולחן יחיד"
@@ -923,26 +897,6 @@
               "bench|barcelona": [
                 360
               ],
-              "single|gesher": [
-                120,
-                140,
-                160,
-                180
-              ],
-              "row|gesher": [
-                120,
-                140,
-                160,
-                180
-              ],
-              "pair|gesher": [
-                180
-              ],
-              "bench|gesher": [
-                300,
-                330,
-                360
-              ],
               "single|spider": [
                 120,
                 140,
@@ -1251,20 +1205,6 @@
                 120
               ],
               "bench|barcelona": [
-                138
-              ],
-              "single|gesher": [
-                80
-              ],
-              "row|gesher": [
-                80
-              ],
-              "pair|gesher": [
-                118,
-                138
-              ],
-              "bench|gesher": [
-                118,
                 138
               ],
               "single|spider": [
@@ -1999,7 +1939,6 @@
               "venice",
               "play",
               "barcelona",
-              "gesher",
               "spider",
               "trapez"
             ]
@@ -2030,7 +1969,6 @@
               "bari",
               "venice",
               "barcelona",
-              "gesher",
               "spider",
               "trapez",
               "electric"
@@ -2065,7 +2003,6 @@
               "bari",
               "venice",
               "barcelona",
-              "gesher",
               "spider",
               "trapez",
               "electric"

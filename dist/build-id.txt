@@ -1,1 +1,1 @@
-1.81.3 re-published 2026-12-10 (same files, new address)
+1.82.0 builder 2026-12-22 (planner unchanged)
