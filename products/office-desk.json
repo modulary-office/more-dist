@@ -136,7 +136,7 @@
     "ret": "attached"
   },
   "defaults": {
-    "frame": "intel",
+    "frame": "rose",
     "layout": "single",
     "n": 2,
     "w": 160,
