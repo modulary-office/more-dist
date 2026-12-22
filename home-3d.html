@@ -1,0 +1,48 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MODULARY | המנוע התלת־ממדי בדף הבית</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="./dist-builder/mrcfg.min.css?v=11">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;font-family:Heebo,system-ui,Arial,sans-serif;color:#1C1C1A;overflow:hidden}
+body{display:flex;flex-direction:column;gap:8px}
+.tabs,.opts{display:flex;gap:6px}.tabs{order:0}
+.tabs button{flex:1;min-width:0;min-height:44px;padding:0 6px;border:1px solid #d9d4c9;border-radius:12px;background:#fff;color:#1C1C1A;font:600 14.5px/1.1 Heebo,system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s}
+.tabs button[aria-pressed=true]{background:#1C1C1A;border-color:#1C1C1A;color:#fff}
+#mrcfg-mount{order:1;flex:1;min-height:0;position:relative;border-radius:18px;overflow:hidden;background:#F1EEE7 center/contain no-repeat}
+/* only the live view of the builder is shown here; its panels stay in the page and are worked from the buttons below */
+#mrcfg-mount #mrcfg{position:absolute!important;inset:0;margin:0!important;padding:0!important;max-width:none!important;background:none!important}
+#mrcfg .mrc-wrap{display:block!important;height:100%!important;padding:0!important;margin:0!important;border:0!important;box-shadow:none!important;background:none!important}
+#mrcfg .mrc-panel,#mrcfg .mrc-tools,#mrcfg .mrc-badge,#mrcfg .mrc-dimtag,#mrcfg .mrc-bar,#mrcfg .mrc-pip,#mrcfg .mrc-hot,#mrcfg .mrc-hint,#mrcfg .mrc-wrap>:not(.mrc-stage){display:none!important}
+#mrcfg .mrc-stage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;margin:0!important;border-radius:18px!important;touch-action:pan-y!important}
+#mrcfg .mrc-stage canvas{touch-action:pan-y!important}
+.hint{position:absolute;top:10px;right:10px;z-index:5;padding:7px 12px;border-radius:999px;background:rgba(28,28,26,.82);color:#fff;font-size:13px;font-weight:600;line-height:1;pointer-events:none;transition:opacity .4s}
+.hint.off{opacity:0}
+.opts{order:2;align-items:center;min-height:48px}
+.sw{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}
+.sw button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:none;padding:5px;cursor:pointer}
+.sw button i{display:block;width:100%;height:100%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(28,28,26,.28);background-size:cover;background-position:center}
+.sw button[aria-pressed=true] i{box-shadow:0 0 0 2px #fff,0 0 0 4.5px #1C1C1A}
+.go{flex:none;min-height:48px;padding:0 18px;border-radius:12px;background:#F8DC55;color:#1C1C1A;font-weight:700;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:focus-visible,.go:focus-visible{outline:3px solid #1a56db;outline-offset:2px}
+@media(max-width:430px){.tabs button{font-size:13.5px}.go{padding:0 13px;font-size:15px}.sw button{width:38px;padding:7px 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div class="tabs" role="group" aria-label="בחירת מוצר"></div>
+<div id="mrcfg-mount" data-rev="11" data-product="office-desk"></div>
+<div class="opts"><div class="sw" role="group" aria-label="בחירת גוון"></div><a class="go" target="_top" href="https://modulary.co.il/build-3d/">לבנות את שלכם</a></div>
+<script type="module">
+/* the 3D engine at the top of the site's home page (owner, 22.12.2026): the live view, four products, a few shades, and on to the full builder with what was chosen */
+const P = [['office-desk', 'שולחן', 'decor'], ['meeting-table', 'ישיבות', 'decor'], ['cabinet-low', 'ארון', 'body'], ['counter', 'דלפק', 'body']];
+const $ = s => document.querySelector(s), m = $('#mrcfg-mount'), tabs = $('.tabs'), sw = $('.sw'), go = $('.go'), wait = ms => new Promise(r => setTimeout(r, ms)); let cur = P[0], turn = 0;
+const say = (name, d) => { try { if (parent !== window) parent.postMessage({ source: 'modulary', name, ...d }, '*'); } catch (e) {} };
+const link = () => { go.href = 'https://modulary.co.il/build-3d/?p=' + cur[0] + (/cfg=/.test(location.hash) ? location.hash : ''); };
+const mark = () => { tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.p === cur[0])); const g = m.querySelector(`[data-k="${cur[2]}"]`); sw.querySelectorAll('button').forEach(b => { const o = g && [...g.querySelectorAll('button')].find(x => x.dataset.v === b.dataset.v); b.setAttribute('aria-pressed', !!(o && o.classList.contains('on'))); }); link(); };
+const swatches = async () => { const t = ++turn; let g = null; for (let i = 0; i < 120 && !(g = m.querySelector(`[data-k="${cur[2]}"]`)) ; i++) await wait(100); for (let i = 0; g && i < 40 && !g.querySelector('button'); i++) await wait(50); if (t !== turn || !g) return;
+  const all = [...g.querySelectorAll('button')], on = all.find(b => b.classList.contains('on')), room = Math.max(3, Math.floor((sw.clientWidth + 4) / (innerWidth <= 430 ? 42 : 48))), fams = {}; all.forEach(b => (fams[b.dataset.fam || ''] ||= []).push(b)); const fs = Object.values(fams), pick = []; for (let r = 0; pick.length < room && r < room; r++) for (const f of fs) { const n = Math.ceil(room / fs.length), x = f[Math.floor(r * f.length / n)]; if (x && !pick.includes(x) && pick.length < room) pick.push(x); } if (on && !pick.includes(on)) pick[0] = on;
+  sw.innerHTML = ''; pick.forEach(o => { const b = document.createElement('button'), i = document.createElement('i'); b.type = 'button'; b.dataset.v = o.dataset.v; const nm = o.getAttribute('aria-label') || o.title || o.dataset.v; b.setAttribute('aria-label', /^גוון/.test(nm) ? nm : 'גוון ' + nm); const paint = (k = 0) => { const s = getComputedStyle(o); i.style.backgroundColor = s.backgroundColor; if (o.style.backgroundImage) i.style.backgroundImage = o.style.backgroundImage; else if (s.backgroundImage !== 'none') i.style.backgroundImage = s.backgroundImage; else if (k < 40) setTimeout(paint, 150, k + 1); }; paint(); b.append(i);
+    b.onclick = () => { const x = [...m.querySelectorAll(`[data-k="${cur[2]}"] button`)].find(y => y.dataset.v === b.dataset.v); if (x) x.click(); setTimeout(mark, 60); say('home3d_shade', { product: cur[0] }); }; sw.append(b); }); mark(); };
+P.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.p = p[0]; b.textContent = p[1]; b.onclick = async () => { if (cur === p || !window.MRCFG) return; cur = p; sw.innerHTML = ''; mark(); say('home3d_product', { product: p[0] }); await window.MRCFG.load(p[0]); swatches(); }; tabs.append(b); }); mark();
+const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'גררו כדי לסובב'; m.append(hint);
+let used = false; m.addEventListener('pointerdown', () => { hint.classList.add('off'); if (!used) { used = true; say('home3d_turn', {}); } }); go.addEventListener('click', () => { link(); say('home3d_build', { product: cur[0] }); });
+const start = async () => { await import('./dist-builder/mrcfg.min.js?v=11'); await swatches(); m.append(hint); };
+const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '300px' }); io.observe(m);
+</script></body></html>

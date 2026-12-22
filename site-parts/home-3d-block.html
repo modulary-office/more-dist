@@ -1,0 +1,10 @@
+<style>
+#home3d{display:block;width:100%;height:500px;border:0;background:transparent}
+.mc-hero .elementor-widget:has(#home3d),.mc-hero .elementor-widget-container:has(#home3d){width:100%!important;max-width:100%!important;flex:0 0 100%}
+@media(min-width:1025px){.mc-hero>.elementor-container>.elementor-column{width:50%!important;flex:0 0 50%!important;max-width:50%!important}}
+@media(max-width:767px){#home3d{height:440px}}
+</style>
+<iframe id="home3d" src="https://modulary-office.github.io/more-dist/home-3d.html" title="המנוע התלת־ממדי: בחרו מוצר וגוון וסובבו אותו" loading="lazy" allow="fullscreen"></iframe>
+<script>
+addEventListener('message',function(e){var F=document.getElementById('home3d'),d=e.data;if(!F||e.origin!=='https://modulary-office.github.io'||e.source!==F.contentWindow||!d||d.source!=='modulary'||!d.name)return;var o={event:'modulary_'+d.name};for(var k in d)if(k!=='name'&&k!=='source')o['modulary_'+k]=d[k];(window.dataLayer=window.dataLayer||[]).push(o);});
+</script>
