@@ -1,7 +1,7 @@
 /* MODULARY / MORE – "בונים בתלת־ממד": one page, every configurator product.
    Loads the shared MORE configurator engine (pinned commit) and swaps products with ?p=<id>.
    #mb3d data attributes: data-quote (contact URL), data-brand (title suffix), data-prices="on" to show list prices. */
-const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@89d125e765375ff1240eb40cec115c4874752418/dist/';
+const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@0852f44f24f6c8c89add71e6bb5e9f4f03bc114c/dist/';
 const GROUPS = [
   ['שולחנות', [['office-desk', 'שולחן עבודה'], ['manager-desk', 'שולחן מנהל'], ['desk-frame', 'שלד לשולחן'], ['meeting-table', 'שולחן ישיבות']]],
   ['עמדות עבודה', [['bench-desk', 'עמדות משותפות'], ['duo-bench', 'Duo Bench עם מחיצות']]],
@@ -99,7 +99,7 @@ if (host) {
     `<button type="button" role="tab" id="mb3d-t${i}" aria-controls="mb3d-p${i}" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}">${svg(ICONS[g] || '')}<span>${g}</span><small>${lookMode && ps.some(p => p[0] === 'counter') ? LOOKS.length + ps.length - 1 : ps.length}</small></button>`).join('')}</div>
     ${GROUPS.map(([g, ps], i) => `<div class="mb3d-g mb3d-gd" role="tabpanel" id="mb3d-p${i}" aria-labelledby="mb3d-t${i}"${i === cur ? '' : ' hidden'}>${panel(g, ps)}</div>`).join('')}</nav>
     <div id="mb3d-build"></div>
-    <div id="mrcfg-mount" data-ui="tabs" data-rev="1821" data-product="${id}" data-quote="${QUOTE}"${desk ? ` data-name="${name}" data-lock='{"frame":"${desk[0]}"}' data-init='{"decor":"${desk[2]}","fcolor":"${desk[3]}"}'` : look ? ` data-name="${name}" data-lock='{"look":"${look[0]}"}'` : ''}></div>
+    <div id="mrcfg-mount" data-ui="tabs" data-rev="1822" data-product="${id}" data-quote="${QUOTE}"${desk ? ` data-name="${name}" data-lock='{"frame":"${desk[0]}"}' data-init='{"decor":"${desk[2]}","fcolor":"${desk[3]}"}'` : look ? ` data-name="${name}" data-lock='{"look":"${look[0]}"}'` : ''}></div>
     <p class="mb3d-note">המידות, הגימורים והגוונים במסך להמחשה. אחרי שבניתם, שלחו לנו את התצורה ונחזור עם הצעת מחיר מדויקת.</p>`;
   const tabs = [...host.querySelectorAll('.mb3d-tabs [role="tab"]')];
   const pick = (i, focus) => { tabs.forEach((t, j) => { const on = j === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; host.querySelector('#mb3d-p' + j).hidden = !on; }); if (focus) tabs[i].focus(); tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
