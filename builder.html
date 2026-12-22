@@ -1,0 +1,9 @@
+<!doctype html><html dir="rtl" lang="he"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>MODULARY | בונה המוצרים, תפריט חדש (דף בדיקה)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="./dist-builder/mrcfg.min.css?v=1">
+<body style="margin:0;background:#F3EEE5;font-family:Heebo,system-ui,sans-serif"><main style="max-width:1280px;margin:0 auto;padding:10px">
+<div id="mrcfg-mount" data-ui="tabs" data-product="office-desk" data-name="שולחן עבודה"></div></main>
+<script type="module">
+const m = document.getElementById('mrcfg-mount'), q = new URLSearchParams(location.search), p = (q.get('product') || '').replace(/[^a-z0-9-]/gi, ''); if (p) { m.dataset.product = p; m.dataset.name = q.get('name') || ''; if (!m.dataset.name) delete m.dataset.name; } if (q.get('ui') === 'old') delete m.dataset.ui;
+await import('./dist-builder/mrcfg.min.js?v=1');
+</script>
