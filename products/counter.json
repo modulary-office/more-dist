@@ -25,7 +25,7 @@
     "style": "plain",
     "w": 180,
     "w2": 120,
-    "body": "m8170",
+    "body": "m5172",
     "face": "m5172",
     "side": "left",
     "rider": true,
@@ -34,11 +34,11 @@
     "logofile": "",
     "logotone": "warm",
     "logobg": "auto",
-    "look": "berlin",
+    "look": "milano",
     "round": "both",
     "led": false,
     "work": "m5172",
-    "inner": "m8205",
+    "inner": "m3161",
     "ledb": false
   },
   "sections": [
