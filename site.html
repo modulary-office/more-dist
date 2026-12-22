@@ -1,0 +1,46 @@
+<!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#141416">
+<title>MODULARY GENESIS</title>
+<link rel="preload" as="image" href="home/web/hero.webp" type="image/webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="dist-vr/mrcfg.min.css?v=32"><link rel="stylesheet" href="dist-vr/planner.min.css?v=32">
+<style>html,body{margin:0;height:100%;background:#141416;overscroll-behavior:none}body{min-height:100vh;display:flex;flex-direction:column}#mplan-mount{flex:1;min-height:0;background:#fff}</style><link rel="preload" href="catalogs/brand/modulary.png" as="image"><link rel="modulepreload" href="./dist-vr/home53.js?v=53"></head>
+<body><script defer src="./dist-vr/entrance60.js?v=60"></script><script src="./sea-assets.js"></script><script src="./city-v4.js"></script><script type="module">
+const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', '1'); history.replaceState(null, '', location.pathname + '?' + q); }
+const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
+/* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
+const hero = new Promise(r => { addEventListener('mhome-hero', r, { once: true }); setTimeout(r, 1500); });
+await import('./dist-vr/home44.js?v=44'); import('./dist-vr/home53.js?v=53').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner70.js?v=70');
+</script>
+<!-- site page (22.12.2026): the public page of the planner and the walking tour. Counting of use and the opening film live here, not in the engine. The headset tour is not offered on this page. -->
+<style>
+/* the headset tour is not offered on the public page (owner, 22.12.2026: for now it is his alone). It stays on vr.html */
+.mh-b[data-h="tour"],.mpl-vrbtn{display:none!important}
+.mfilm{position:fixed;inset:0;z-index:2147483600;display:grid;place-items:center;background:rgba(10,10,12,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);direction:rtl;font-family:Heebo,system-ui,sans-serif}
+.mfilm[hidden]{display:none}
+.mfilm video{max-width:min(92vw,56vh);max-height:86vh;aspect-ratio:9/16;border-radius:22px;background:#000;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.mfilm-x{position:absolute;top:max(14px,env(safe-area-inset-top));inset-inline-start:14px;min-height:48px;padding:0 18px;border-radius:14px;border:0;background:#f5c518;color:#16130f;font:700 16px/1 Heebo,system-ui,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.mfilm-x:focus-visible,.mfilm-again:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.mfilm-again{position:fixed;inset-inline-start:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:2147483500;min-height:46px;padding:0 16px;border-radius:23px;border:1px solid rgba(255,255,255,.55);background:rgba(20,20,22,.72);-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%);color:#fff;font:600 15px/1 Heebo,system-ui,sans-serif;cursor:pointer;display:none;align-items:center;gap:8px;direction:rtl}
+html.mh-open .mfilm-again:not([hidden]){display:inline-flex}
+@media (prefers-reduced-transparency: reduce){.mfilm{-webkit-backdrop-filter:none;backdrop-filter:none;background:#0b0b0d}.mfilm-again{-webkit-backdrop-filter:none;backdrop-filter:none;background:#16130f}}
+</style>
+<div class="mfilm" role="dialog" aria-modal="true" aria-label="סרטון: סיור במשרד החדש" hidden><button type="button" class="mfilm-x">חזרה לאתר</button><video playsinline controls preload="none" poster="./film/poster.jpg"><source src="./film/tour-720.mp4" type="video/mp4"></video></div>
+<button type="button" class="mfilm-again" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>הסרטון</button>
+<script>
+(function () {
+  /* counting: what the tour announces goes to the site's tag manager (when this page is inside the site, to the page that holds it) as counts only */
+  var say = function (d) { try { var o = { event: 'modulary_' + d.name }; for (var k in d) if (k !== 'name') o['modulary_' + k] = d[k]; (window.dataLayer = window.dataLayer || []).push(o); } catch (e) {} try { if (window.parent !== window) window.parent.postMessage(Object.assign({ source: 'modulary' }, d), '*'); } catch (e) {} };
+  addEventListener('modulary:event', function (e) { say(e.detail || {}); });
+  /* the film: shown once to each visitor on arrival and from the "הסרטון" button on the home screen, until its last day; after that both disappear by themselves */
+  var LAST = Date.UTC(2027, 0, 6, 22, 0, 0), KEY = 'modulary-film-2026-12', box = document.querySelector('.mfilm'), v = box.querySelector('video'), again = document.querySelector('.mfilm-again'), back = null;
+  if (Date.now() > LAST) return;
+  var open = function (auto) { back = document.activeElement; box.hidden = false; box.querySelector('.mfilm-x').focus(); say({ name: 'film_open', auto: !!auto }); if (!auto) { try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} } };
+  var close = function () { if (box.hidden) return; try { v.pause(); } catch (e) {} box.hidden = true; try { localStorage.setItem(KEY, '1'); } catch (e) {} say({ name: 'film_close', seconds: Math.round(v.currentTime || 0) }); if (back && back.focus) try { back.focus(); } catch (e) {} };
+  box.querySelector('.mfilm-x').addEventListener('click', close); box.addEventListener('click', function (e) { if (e.target === box) close(); }); addEventListener('keydown', function (e) { if (e.key === 'Escape' && !box.hidden) { e.stopPropagation(); close(); } }, true);
+  v.addEventListener('play', function () { say({ name: 'film_play' }); }); v.addEventListener('ended', function () { say({ name: 'film_end' }); close(); });
+  again.hidden = false; again.addEventListener('click', function () { open(false); });
+  var seen = false; try { seen = !!localStorage.getItem(KEY); } catch (e) {} if (!seen && !/[?&]film=0\b/.test(location.search)) setTimeout(function () { open(true); }, 900);
+  window.__film = { open: open, close: close, last: LAST };
+})();
+</script>
+</body></html>
