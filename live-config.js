@@ -1,0 +1,2 @@
+/* the live link: who introduces the two sides (our site), and the WebSocket relay (empty until it is switched on). On localhost other addresses can be given for tests */
+(function(){var q=new URLSearchParams(location.search),t=location.hostname==='localhost';window.MODULARY_LIVE={signal:t&&q.get('sig')||'https://modulary.co.il/wp-json/modulary/v1/live',relay:t&&q.get('relay')||'',page:new URL('live.html',location.href).href.split('?')[0]}})();
