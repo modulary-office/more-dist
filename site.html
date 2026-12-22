@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="dist-vr/mrcfg.min.css?v=33"><link rel="stylesheet" href="dist-vr/planner.min.css?v=32">
 <style>html,body{font-family:Heebo,system-ui,Arial,sans-serif}html,body{margin:0;height:100%;background:#141416;overscroll-behavior:none}body{min-height:100vh;display:flex;flex-direction:column}#mplan-mount{flex:1;min-height:0;background:#fff}</style><link rel="preload" href="catalogs/brand/modulary.png" as="image"><link rel="modulepreload" href="./dist-vr/home54.js?v=54"></head>
-<body><script defer src="./dist-vr/entrance-space.js?v=1"></script><script src="./sea-assets.js"></script><script src="./city-v4.js"></script><script>
+<body><script defer src="./dist-vr/entrance-space.js?v=1"></script><script src="./live-config.js"></script><script>window.MODULARY_LIVE&&(MODULARY_LIVE.scan=false)</script><script src="./sea-assets.js"></script><script src="./city-v4.js"></script><script>
 /* names (owner, 22.12.2026): the tour on the site is SPACE, the headset tour is GENESIS. The home screen is shared, so its name is set here, on this page only */
 (function () {
   var fix = function (root) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while ((n = w.nextNode())) if (n.nodeValue.indexOf('GENESIS') > -1 && !/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)) n.nodeValue = n.nodeValue.replace(/GENESIS/g, 'SPACE'); };
@@ -15,7 +15,7 @@ const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', 
 const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
 /* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
 const hero = new Promise(r => { addEventListener('mhome-hero', r, { once: true }); setTimeout(r, 1500); });
-await import('./dist-vr/home45.js?v=45'); import('./dist-vr/home54.js?v=54').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner71.js?v=71');
+await import('./dist-vr/home46.js?v=46'); import('./dist-vr/home54.js?v=54').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner74.js?v=74');
 </script>
 <!-- site page (22.12.2026): the public page of the planner and the walking tour. Counting of use and the opening film live here, not in the engine. The headset tour is not offered on this page. -->
 <style>
