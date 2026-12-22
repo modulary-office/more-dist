@@ -69,10 +69,6 @@
         "he": "ברצלונה",
         "type": "aframe"
       },
-      "gesher": {
-        "he": "גשר",
-        "type": "bow"
-      },
       "spider": {
         "he": "ספיידר",
         "type": "spider"
@@ -252,9 +248,6 @@
               "v": "barcelona",
               "label": "ברצלונה"
             },
-            {
-              "v": "gesher",
-              "label": "גשר", "hide": true },
             {
               "v": "spider",
               "label": "ספיידר"
@@ -547,24 +540,6 @@
                 }
               ],
               "barcelona": [
-                {
-                  "v": "single",
-                  "label": "שולחן יחיד"
-                },
-                {
-                  "v": "row",
-                  "label": "שורת שולחנות"
-                },
-                {
-                  "v": "pair",
-                  "label": "זוג שולחנות מול מול"
-                },
-                {
-                  "v": "bench",
-                  "label": "בנץ׳ ארבע עמדות"
-                }
-              ],
-              "gesher": [
                 {
                   "v": "single",
                   "label": "שולחן יחיד"
@@ -922,26 +897,6 @@
               "bench|barcelona": [
                 360
               ],
-              "single|gesher": [
-                120,
-                140,
-                160,
-                180
-              ],
-              "row|gesher": [
-                120,
-                140,
-                160,
-                180
-              ],
-              "pair|gesher": [
-                180
-              ],
-              "bench|gesher": [
-                300,
-                330,
-                360
-              ],
               "single|spider": [
                 120,
                 140,
@@ -1250,20 +1205,6 @@
                 120
               ],
               "bench|barcelona": [
-                138
-              ],
-              "single|gesher": [
-                80
-              ],
-              "row|gesher": [
-                80
-              ],
-              "pair|gesher": [
-                118,
-                138
-              ],
-              "bench|gesher": [
-                118,
                 138
               ],
               "single|spider": [
@@ -1998,7 +1939,6 @@
               "venice",
               "play",
               "barcelona",
-              "gesher",
               "spider",
               "trapez"
             ]
@@ -2029,7 +1969,6 @@
               "bari",
               "venice",
               "barcelona",
-              "gesher",
               "spider",
               "trapez",
               "electric"
@@ -2064,7 +2003,6 @@
               "bari",
               "venice",
               "barcelona",
-              "gesher",
               "spider",
               "trapez",
               "electric"
