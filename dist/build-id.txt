@@ -1,1 +1,1 @@
-1.82.1 builder 2026-12-22 (planner unchanged)
+1.82.2 builder 2026-12-22 (planner unchanged)
