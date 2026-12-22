@@ -223,8 +223,7 @@
             },
             {
               "v": "gesher",
-              "label": "גשר"
-            },
+              "label": "גשר", "hide": true },
             {
               "v": "spider",
               "label": "ספיידר"
