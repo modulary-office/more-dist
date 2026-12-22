@@ -155,10 +155,6 @@
           "layout": "wrap",
           "options": [
             {
-              "v": "intel",
-              "label": "אינטל"
-            },
-            {
               "v": "rose",
               "label": "רוז"
             },
@@ -169,6 +165,14 @@
             {
               "v": "x",
               "label": "איקס"
+            },
+            {
+              "v": "trapez",
+              "label": "טרפז"
+            },
+            {
+              "v": "venice",
+              "label": "ונציה"
             },
             {
               "v": "verona",
@@ -183,12 +187,12 @@
               "label": "עץ"
             },
             {
-              "v": "trapez",
-              "label": "טרפז"
-            },
-            {
               "v": "arco",
               "label": "ארקו"
+            },
+            {
+              "v": "intel",
+              "label": "אינטל"
             },
             {
               "v": "quadro",
@@ -205,10 +209,6 @@
             {
               "v": "bari",
               "label": "בארי"
-            },
-            {
-              "v": "venice",
-              "label": "ונציה"
             },
             {
               "v": "play",
