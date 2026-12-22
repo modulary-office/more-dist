@@ -3,7 +3,7 @@
 <link rel="preload" as="image" href="home/web/hero.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="dist-vr/mrcfg.min.css?v=32"><link rel="stylesheet" href="dist-vr/planner.min.css?v=32">
-<style>html,body{margin:0;height:100%;background:#141416;overscroll-behavior:none}body{min-height:100vh;display:flex;flex-direction:column}#mplan-mount{flex:1;min-height:0;background:#fff}</style><link rel="preload" href="catalogs/brand/modulary.png" as="image"><link rel="modulepreload" href="./dist-vr/home53.js?v=53"></head>
+<style>html,body{font-family:Heebo,system-ui,Arial,sans-serif}html,body{margin:0;height:100%;background:#141416;overscroll-behavior:none}body{min-height:100vh;display:flex;flex-direction:column}#mplan-mount{flex:1;min-height:0;background:#fff}</style><link rel="preload" href="catalogs/brand/modulary.png" as="image"><link rel="modulepreload" href="./dist-vr/home53.js?v=53"></head>
 <body><script defer src="./dist-vr/entrance-space.js?v=1"></script><script src="./sea-assets.js"></script><script src="./city-v4.js"></script><script>
 /* names (owner, 22.12.2026): the tour on the site is SPACE, the headset tour is GENESIS. The home screen is shared, so its name is set here, on this page only */
 (function () {
@@ -47,6 +47,23 @@ html.mh-open .mfilm-again:not([hidden]){display:inline-flex}
   again.hidden = false; again.addEventListener('click', function () { open(false); });
   var seen = false; try { seen = !!localStorage.getItem(KEY); } catch (e) {} if (!seen && !/[?&]film=0\b/.test(location.search)) setTimeout(function () { open(true); }, 900);
   window.__film = { open: open, close: close, last: LAST };
+})();
+</script>
+<!-- the site's accessibility toolbar (it sits on the page that holds this one): its choices arrive here and are applied to the texts and menus; colours are applied by the holding page -->
+<style>
+html.a11y-links a{text-decoration:underline!important}
+html.a11y-font :is(.mh,.mpl,.r34,.mfilm,.mfilm-again),html.a11y-font :is(.mh,.mpl,.r34,.mfilm) :is(button,a,b,p,h1,h2,h3,label,input,select,textarea,div,li,em,small,summary,span){font-family:Verdana,Arial,Helvetica,sans-serif!important}
+html.a11y-zoom :is(.mh-panel,.mh-foot,.mh-card,.mpl-bar,.ms-steps,.mpl-side,.mpl-cfgbar,.mpl-walk-menu,.mpl-walk-hint,.mpl-toast,.mfilm-x,.r34 aside,.r34 header,.r34 footer){zoom:var(--a11y-zoom,1)}
+html.a11y-zoom .mh-panel{padding-bottom:90px}
+@media (max-width:600px){html.a11y-zoom body .mh .mh-panel .mh-acts{grid-template-columns:minmax(0,1fr)!important}html.a11y-zoom body .mh .mh-panel .mh-acts>*{grid-column:1!important}html.a11y-zoom body .mh .mh-panel :has(>a[target]){display:flex!important;flex-direction:column!important;align-items:stretch!important}html.a11y-zoom body .mh .mh-panel a[target]{width:auto!important;flex:none!important}}
+</style>
+<script>
+(function () {
+  if (window.parent === window) return;
+  var R = document.documentElement, was = null, tell = function () { var e = document.elementFromPoint(20, innerHeight * .47), h = !!(e && e.closest('.mh,.mfilm') && !e.closest('.mh-sheet')); if (h === was) return; was = h; window.parent.postMessage({ source: 'modulary-ui', home: h }, '*'); };
+  addEventListener('message', function (e) { var d = e.data; if (e.source !== window.parent || !d || d.source !== 'modulary-host') return;
+    var f = Math.min(1.5, Math.max(1, +d.zoom || 1)); R.style.setProperty('--a11y-zoom', f); R.classList.toggle('a11y-zoom', f > 1); R.classList.toggle('a11y-links', !!d.links); R.classList.toggle('a11y-font', !!d.font); });
+  setInterval(tell, 350); addEventListener('click', function () { setTimeout(tell, 60); }, true); window.parent.postMessage({ source: 'modulary-ui', ready: true }, '*');
 })();
 </script>
 </body></html>
