@@ -1,0 +1,9 @@
+.msaw{position:relative;width:100%;margin:0 0 6px;direction:rtl;font-family:Heebo,Assistant,Arial,sans-serif}
+.msaw canvas{display:block;width:100%;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.msaw-bar{display:flex;align-items:center;justify-content:center;gap:16px;min-height:44px;margin-top:2px;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
+.msaw.is-done .msaw-bar{opacity:1;visibility:visible}
+.msaw-hint{font-size:15px;line-height:1.4;color:#5c574e}
+.msaw .msaw-bar button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 20px;display:inline-flex;align-items:center;font:600 15px/1 Heebo,Assistant,Arial,sans-serif;color:#1c1c1a;background:#f7d95c;border-radius:4px;white-space:nowrap}
+.msaw .msaw-bar button:hover{background:#f2cd38}
+.msaw .msaw-bar button:focus-visible{outline:3px solid #1c1c1a;outline-offset:2px}
+.msaw-sr{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important}
