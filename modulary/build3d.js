@@ -23,7 +23,7 @@ const DESKS = [['rose', 'רוז', 'm8200', '9016'], ['lotus', 'לוטוס', 'm79
 const LOOKS = [['berlin', 'Berlin'], ['milano', 'Milano'], ['paris', 'Paris'], ['vienna', 'Vienna'], ['brooklyn', 'Brooklyn'], ['chicago', 'Chicago'], ['london', 'London'], ['boston', 'Boston']];
 /* the explainer film at the top of the builder page follows the category: [film, seconds, what is seen]. The films are served from a fixed commit */
 const FILM_AT = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cf0099d60eb1b19321865d653b41e822f9d9e1d5/modulary/film3d/modulary-3d-';
-const FILM_NEW = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cf0099d60eb1b19321865d653b41e822f9d9e1d5/modulary/film3d/modulary-3d-';
+const FILM_NEW = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@a88a37ca1550bb84bfa306a515af04ad023af548/modulary/film3d/modulary-3d-';
 const FILMS = {
   'שולחנות': ['desks', 'שולחן עבודה: מחליפים רגליים, מידה וגוון, ורואים את המידות ואיך הוא בנוי.'],
   'עמדות עבודה': ['workstations', 'עמדות עבודה משותפות: מחליפים שלד, מוסיפים מחיצה אקוסטית על השולחן בגובה 40 ס״מ, רואים עם כיסאות ובלי, ואחריהן Duo Bench.', FILM_NEW],
@@ -111,10 +111,12 @@ if (host) {
     if (desc0 === null) { desc0 = ol ? ol.innerHTML : ''; k0 = k ? k.textContent : ''; }
     v.pause(); v.querySelectorAll('source').forEach(x => x.remove()); v.removeAttribute('src'); v.poster = f ? base + '-poster.webp' : d[mob ? 'mPoster' : 'dPoster'];
     [['webm', 'video/webm'], ['mp4', 'video/mp4']].forEach(([e, t]) => { const x = document.createElement('source'); x.src = f ? base + '.' + e : d[(mob ? 'm' : 'd') + e[0].toUpperCase() + e.slice(1)]; x.type = t; v.appendChild(x); });
+    /* a film that is missing gives way to the general one, never to an empty frame */
+    if (f) v.lastElementChild.addEventListener('error', () => { if (filmNow === key && v.isConnected) setFilm(null); }, { once: true });
     v.load(); const bar = sec.querySelector('.mbv-bar i'); if (bar) bar.style.transform = 'scaleX(0)';
     if (ol) ol.innerHTML = f ? '<li>' + f[1] + '</li>' : desc0;
     if (k) k.textContent = f ? '· סרטון קצר, בלי קול' : k0;
-    if (was) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } };
+    if (was || !sec.classList.contains('is-paused')) { const r = v.play(); if (r && r.catch) r.catch(() => {}); } };
   const groupOf = pid => (GROUPS.find(g => g[1].some(p => p[0] === pid)) || [])[0];
   let curId = id;
   const show = (pid, scroll) => { if (!window.MRCFG || !ALL.includes(pid)) return false;
