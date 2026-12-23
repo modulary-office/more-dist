@@ -1,0 +1,1 @@
+The films (film/, film3d/) live on the gh-pages branch under film3d/ since 23.12.2026: jsDelivr refuses a version larger than 50 MB. Earlier versions keep them in the history.

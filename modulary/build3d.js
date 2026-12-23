@@ -22,8 +22,8 @@ const DESKS = [['rose', 'רוז', 'm8200', '9016'], ['lotus', 'לוטוס', 'm79
 /* the reception counter, one card per look. A card opens the counter builder with that look fixed (?p=counter&look=<look>); the pictures come with the engine */
 const LOOKS = [['berlin', 'Berlin'], ['milano', 'Milano'], ['paris', 'Paris'], ['vienna', 'Vienna'], ['brooklyn', 'Brooklyn'], ['chicago', 'Chicago'], ['london', 'London'], ['boston', 'Boston']];
 /* the explainer film at the top of the builder page follows the category: [film, seconds, what is seen]. The films are served from a fixed commit */
-const FILM_AT = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cf0099d60eb1b19321865d653b41e822f9d9e1d5/modulary/film3d/modulary-3d-';
-const FILM_NEW = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@a88a37ca1550bb84bfa306a515af04ad023af548/modulary/film3d/modulary-3d-';
+const FILM_AT = 'https://modulary-office.github.io/more-dist/film3d/modulary-3d-';
+const FILM_NEW = 'https://modulary-office.github.io/more-dist/film3d/modulary-3d-';
 const FILMS = {
   'שולחנות': ['desks', 'שולחן עבודה: מחליפים רגליים, מידה וגוון, ורואים את המידות ואיך הוא בנוי.'],
   'עמדות עבודה': ['workstations', 'עמדות עבודה משותפות: מחליפים שלד, מוסיפים מחיצה אקוסטית על השולחן בגובה 40 ס״מ, רואים עם כיסאות ובלי, ואחריהן Duo Bench.', FILM_NEW],
