@@ -11,11 +11,11 @@
   new MutationObserver(function (l) { l.forEach(function (m) { if (m.type === 'characterData') { if (m.target.nodeValue.indexOf('GENESIS') > -1 && m.target.parentNode) fix(m.target.parentNode); } else m.addedNodes.forEach(function (n) { if (n.nodeType === 1) fix(n); else if (n.nodeType === 3 && n.parentNode) fix(n.parentNode); }); }); if (document.title.indexOf('GENESIS') > -1) document.title = 'MODULARY SPACE'; }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
 })();
 </script><script type="module">
-const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', '1'); history.replaceState(null, '', location.pathname + '?' + q); }
+const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', '1'); history.replaceState(null, '', location.pathname + '?' + q + location.hash); }
 const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
 /* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
 const hero = new Promise(r => { addEventListener('mhome-hero', r, { once: true }); setTimeout(r, 1500); });
-await import('./dist-vr/home78.js?v=78'); import('./dist-vr/home54.js?v=54').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner78.js?v=78');
+await import('./dist-vr/home78.js?v=78'); import('./dist-vr/home54.js?v=54').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner79.js?v=79');
 </script>
 <!-- site page (22.12.2026): the public page of the planner and the walking tour. Counting of use and the opening film live here, not in the engine. The headset tour is not offered on this page. -->
 <style>
