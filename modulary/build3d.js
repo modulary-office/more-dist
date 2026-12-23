@@ -1,7 +1,7 @@
 /* MODULARY / MORE – "בונים בתלת־ממד": one page, every configurator product.
    Loads the shared MORE configurator engine (pinned commit) and swaps products with ?p=<id>.
    #mb3d data attributes: data-quote (contact URL), data-brand (title suffix), data-prices="on" to show list prices. */
-const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@9e898490a45ee9f8054bf2064ec46c3901bbc685/dist/';
+const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/dist/';
 const GROUPS = [
   ['שולחנות', [['office-desk', 'שולחן עבודה'], ['manager-desk', 'שולחן מנהל'], ['desk-frame', 'שלד לשולחן'], ['meeting-table', 'שולחן ישיבות']]],
   ['עמדות עבודה', [['bench-desk', 'עמדות משותפות'], ['duo-bench', 'Duo Bench עם מחיצות']]],
@@ -54,13 +54,13 @@ if (host) {
   const desk = deskMode && id === 'office-desk' ? (DESKS.find(d => d[0] === qd) || (/cfg=/.test(location.hash) ? null : DESKS[0])) : null;
   const look = id === 'counter' ? LOOKS.find(l => l[0] === qs.get('look')) || null : null, lookMode = ALL.includes('counter');
   const name = desk ? 'שולחן ' + desk[1] : look ? 'דלפק קבלה ' + look[1] : GROUPS.flatMap(g => g[1]).find(p => p[0] === id)[1];
-  const img = f => 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cf0099d60eb1b19321865d653b41e822f9d9e1d5/modulary/desks/' + f + '.webp';   /* the desk pictures live at a fixed commit of the site-assets branch */
+  const img = f => 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/modulary/desks/' + f + '.webp';   /* the desk pictures live at a fixed commit of the site-assets branch */
   /* every product is a card with its picture (from the 3D engine, transparent). A card switches the builder below in place; on the full builder
      page choosing a category also opens its first product, so the click visibly does something, and each category links to its own page. */
   /* pictures from a fixed version of this branch: the CDN stops serving new files once the branch is over 50 MB */
   /* a product added after that version keeps its picture with the engine, which the CDN serves */
-  const PIC2 = { 'logo-sign': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cf0099d60eb1b19321865d653b41e822f9d9e1d5/products/thumbs/logo-sign.webp', 'cabinet-custom': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cf0099d60eb1b19321865d653b41e822f9d9e1d5/products/thumbs/cabinet-custom.webp' };
-  const pimg = pid => PIC2[pid] || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cf0099d60eb1b19321865d653b41e822f9d9e1d5/modulary/thumbs/' + pid + '.webp';
+  const PIC2 = { 'logo-sign': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/products/thumbs/logo-sign.webp', 'cabinet-custom': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/products/thumbs/cabinet-custom.webp' };
+  const pimg = pid => PIC2[pid] || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/modulary/thumbs/' + pid + '.webp';
   const cards = ps => `<div class="mb3d-cards">${ps.map(([pid, he]) => `<a class="mb3d-card" data-pid="${pid}" href="?p=${pid}#mb3d-build"${pid === id && !desk ? ' aria-current="page"' : ''}><img src="${pimg(pid)}" alt="${he}" width="480" height="360" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div>`;
   const CATPAGE = BRAND === 'מודולרי' && !want.length ? { 'שולחנות': '/שולחנות/', 'עמדות עבודה': '/open-space/', 'מחיצות Open Space': '/open-space/', 'ארונות ואחסון': '/פתרונות-אחסון/', 'קונסולות וספריות מתכת': '/פתרונות-אחסון/', 'דלפקים': '/נגרות-אמן/', 'מטבחים': '/נגרות-אמן/', 'ספות וישיבה': '/המתנה-ואירוח/', 'כורסאות': '/המתנה-ואירוח/', 'הדומים': '/המתנה-ואירוח/' } : {};
   const CATNAME = { 'דלפקים': 'נגרות אמן', 'מטבחים': 'נגרות אמן' };
