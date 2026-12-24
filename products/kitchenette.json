@@ -23,7 +23,7 @@
     "ral": "9016",
     "handle": "integral",
     "upper": true,
-    "flap": "dtc",
+    "flap": "micro",
     "base": "plinth",
     "dtc": false,
     "softclose": false,
@@ -253,16 +253,16 @@
           "label": "מנגנון קלפה",
           "options": [
             {
+              "v": "micro",
+              "label": "מיקרו"
+            },
+            {
               "v": "dtc",
               "label": "DTC"
             },
             {
               "v": "hk",
               "label": "DTC HK"
-            },
-            {
-              "v": "micro",
-              "label": "מיקרו"
             }
           ],
           "showWhen": {
@@ -285,16 +285,26 @@
           ]
         },
         {
+          "type": "seg",
+          "key": "softclose",
+          "bool": true,
+          "label": "מסילות למגירות",
+          "options": [
+            {
+              "v": false,
+              "label": "מסילות רגילות"
+            },
+            {
+              "v": true,
+              "label": "טריקה שקטה"
+            }
+          ]
+        },
+        {
           "type": "toggle",
           "key": "dtc",
           "title": "מגירות שליפה כפולה DTC",
           "sub": "לכל מגירה"
-        },
-        {
-          "type": "toggle",
-          "key": "softclose",
-          "title": "טריקה שקטה למגירות",
-          "sub": "דפנות מתכת DTC"
         },
         {
           "type": "toggle",

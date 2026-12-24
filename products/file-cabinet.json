@@ -179,10 +179,20 @@
           ]
         },
         {
-          "type": "toggle",
+          "type": "seg",
           "key": "dtc",
-          "title": "מסילות שליפה כפולה DTC",
-          "sub": "לכל מגירה"
+          "bool": true,
+          "label": "מסילות למגירות",
+          "options": [
+            {
+              "v": false,
+              "label": "מסילות רגילות"
+            },
+            {
+              "v": true,
+              "label": "שליפה כפולה DTC"
+            }
+          ]
         },
         {
           "type": "toggle",
