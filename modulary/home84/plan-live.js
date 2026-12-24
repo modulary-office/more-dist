@@ -104,7 +104,7 @@ function start(host) {
   const NX = 17, NY = 12, pic = new Image(), url = f => new URL(f, import.meta.url).href; let tiles = null, bad = false, asked = false, done = -1;
   function ask() { if (asked) return; asked = true; pic.onload = () => { const c = document.createElement('canvas'); c.width = NX * 4; c.height = NY * 4; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(pic, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data, L = [];
       for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { let any = false; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (d[((j * 4 + y) * NX * 4 + i * 4 + x) * 4 + 3] > 8) any = true; if (any) { const dx = i + .5 - NX / 2, dy = (j + .5 - NY / 2) * 1.1; L.push([Math.max(Math.abs(dx), Math.abs(dy)) * 7 + Math.atan2(dy, dx), i, j]); } }
-      tiles = L.sort((a, b) => a[0] - b[0]); done = -1; if (T > R0) draw(T); }; pic.onerror = () => { bad = true; }; pic.src = url(stage.clientWidth * (devicePixelRatio || 1) < 860 ? 'plan-real-s.webp' : 'plan-real.webp'); inn.setAttribute('href', url('plan-inside.webp')); }
+      tiles = L.sort((a, b) => a[0] - b[0]); done = -1; if (T > R0) draw(T); }; pic.onerror = () => { bad = true; }; pic.crossOrigin = 'anonymous'; pic.src = url(stage.clientWidth * (devicePixelRatio || 1) < 860 ? 'plan-real-s.webp' : 'plan-real.webp'); inn.setAttribute('href', url('plan-inside.webp')); }
   function picture(t) {
     const g = rc.getContext('2d'), k = tiles ? seg(t, R0, R1) : 0, n = tiles ? Math.floor(k * (tiles.length + 7)) : 0, W = rc.width, H = rc.height; if (n === done) return; done = n; g.clearRect(0, 0, W, H); if (!n) return;
     if (k >= 1) { g.drawImage(pic, 0, 0, W, H); return; }
