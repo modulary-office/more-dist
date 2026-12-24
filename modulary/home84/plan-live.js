@@ -1,6 +1,7 @@
 /* MODULARY · the plan that comes to life (home page, 24.12.2026)
    A black and white drawing; a yellow line crosses it and leaves it recognised and coloured behind it; then the whole plan tips over and every piece stands up in 3D.
-   It says in one picture what SPACE does with a customer's own drawing. Plays when it comes into view, rests in 3D, and can be played again.
+   Then it is rendered, square by square, into a true picture of the same room from the same place (rendered in Blender from our own models: site/home84/real), and a headset hints at walking in.
+   It says in one picture what SPACE does with a customer's own drawing. Plays when it comes into view, goes round and round, and can be stopped; once it stands it can be turned by hand.
    <div class="mpv"></div>  + this file as a module. One mesh, one set of lines: nothing here is loaded but three.js. */
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js';
 /* all pieces in one geometry */
@@ -63,14 +64,19 @@ function build() {
 const CSS = `.mpv{position:relative;width:100%;direction:rtl}.mpv__st{position:relative;aspect-ratio:680/500;width:100%}.mpv canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mpv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .5s}.mpv svg text{font:600 13px/1 Heebo,Assistant,Arial,sans-serif;text-anchor:middle}.mpv .d{stroke:#F8DC55;stroke-width:1.4;fill:none}.mpv .n{fill:#F8DC55}.mpv .r{fill:#1c1c1a;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round;font-size:14px!important}
 .mpv__scan{position:absolute;width:3px;margin-left:-1.5px;background:#F8DC55;box-shadow:0 0 0 1px rgba(28,28,26,.25),0 0 22px 5px rgba(248,220,85,.55);opacity:0;transition:opacity .25s}
-.mpv__ft{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}.mpv ol{display:flex;list-style:none;margin:0;padding:0;gap:clamp(8px,1.6vw,20px)}.mpv li{margin:0;padding:8px 2px 0;border-top:3px solid rgba(255,255,255,.22);color:rgba(255,255,255,.62);font-size:15.5px;line-height:1.3;font-weight:600;transition:color .35s,border-color .35s;min-width:clamp(84px,9vw,128px)}.mpv li.on{color:#fff;border-color:#F8DC55}
-.mpv button{flex:none;width:44px;height:44px;padding:0;margin:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;min-height:0}.mpv button svg{position:static;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mpv button:hover{background:#F8DC55;border-color:#F8DC55;color:#1c1c1a}.mpv button:focus-visible{outline:3px solid #fff;outline-offset:3px}`;
+.mpv .mpv__rc{pointer-events:none}.mpv__st{transition:none}.mpv__pc{position:absolute;top:3%;left:2%;padding:6px 14px 6px 12px;border-radius:9px;background:#F8DC55;color:#1c1c1a;font-size:15px;line-height:1.35;font-weight:700;opacity:0;transition:opacity .25s;font-variant-numeric:tabular-nums}
+.mpv__hs{position:absolute;right:0;bottom:0;width:36%;opacity:0;transform:translateY(14px) scale(.94);transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1);pointer-events:none;text-align:center;white-space:nowrap;color:#fff;font-size:15px;line-height:1.35;font-weight:600}.mpv__hs.on{opacity:1;transform:none}.mpv .mpv__hs svg{position:static;display:block;width:100%;height:auto;margin-bottom:6px}
+.mpv__ft{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}.mpv ol{display:flex;list-style:none;margin:0;padding:0;gap:clamp(8px,1.6vw,20px)}.mpv li{margin:0;padding:8px 2px 0;border-top:3px solid rgba(255,255,255,.22);color:rgba(255,255,255,.62);font-size:15.5px;line-height:1.3;font-weight:600;transition:color .35s,border-color .35s;min-width:clamp(70px,7.6vw,112px)}.mpv li.on{color:#fff;border-color:#F8DC55}
+@media (max-width:600px){.mpv ol{gap:7px;flex:1}.mpv li{font-size:13.5px;min-width:0;flex:1 1 0}.mpv__hs{width:39%;bottom:1%;font-size:13px}.mpv__pc{font-size:13.5px}}.mpv button{flex:none;width:44px;height:44px;padding:0;margin:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;min-height:0}.mpv button svg{position:static;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mpv button:hover{background:#F8DC55;border-color:#F8DC55;color:#1c1c1a}.mpv button:focus-visible{outline:3px solid #fff;outline-offset:3px}`;
 
+/* the headset: its glass shows the same room from inside */
+const VISOR = 'M44 18H256Q288 18 288 50V108Q288 142 254 142H206Q186 142 176 126L164 108Q150 92 136 108L124 126Q114 142 94 142H46Q12 142 12 108V50Q12 18 44 18Z', HEADSET = `<div class="mpv__hs"><svg viewBox="0 0 300 156" aria-hidden="true"><defs><clipPath id="mpvv"><path d="${VISOR}"/></clipPath></defs><path d="M12 62Q0 66 0 82T12 100M288 62Q300 66 300 82T288 100" fill="none" stroke="#F8DC55" stroke-width="4"/><g clip-path="url(#mpvv)"><rect width="300" height="156" fill="#111"/><image class="in" x="-20" y="2" width="340" height="179" preserveAspectRatio="xMidYMid slice"/></g><path d="${VISOR}" fill="none" stroke="#1c1c1a" stroke-width="9"/><path d="${VISOR}" fill="none" stroke="#F8DC55" stroke-width="4"/></svg>ובקרוב נכנסים פנימה עם משקפיים</div>`;
+const PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>', STOP = '<svg viewBox="0 0 24 24"><path d="M8.500 5.500v13M15.500 5.500v13" stroke-width="3"/></svg>';
 function start(host) {
   const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-still') || !!window.MR_STILL;
   const st = document.createElement('style'); st.textContent = CSS; document.head.append(st);
-  host.innerHTML = `<div class="mpv__st"><canvas role="img" aria-label="שרטוט של משרד בשחור לבן, שנצבע ונעמד בתלת־ממד"></canvas><svg viewBox="0 0 680 500" aria-hidden="true"></svg><i class="mpv__scan"></i></div><div class="mpv__ft"><ol><li>השרטוט שלכם</li><li>זיהוי הריהוט</li><li>החלל בתלת־ממד</li></ol><button type="button" aria-label="להפעיל שוב" title="להפעיל שוב"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4v5h5"/></svg></button></div>`;
-  const $ = s => host.querySelector(s), stage = $('.mpv__st'), cv = $('canvas'), svg = $('svg'), scan = $('.mpv__scan'), li = [...host.querySelectorAll('li')];
+  host.innerHTML = `<div class="mpv__st"><canvas role="img" aria-label="שרטוט של משרד בשחור לבן, שנצבע ונעמד בתלת־ממד, והופך להדמיה מציאותית"></canvas><canvas class="mpv__rc" aria-hidden="true"></canvas><svg viewBox="0 0 680 500" aria-hidden="true"></svg><i class="mpv__scan"></i><span class="mpv__pc" aria-hidden="true"></span>${HEADSET}</div><div class="mpv__ft"><ol><li>השרטוט שלכם</li><li>זיהוי הריהוט</li><li>החלל בתלת־ממד</li><li>הדמיה מציאותית</li></ol><button type="button"></button></div>`;
+  const $ = s => host.querySelector(s), stage = $('.mpv__st'), cv = $('canvas'), rc = $('.mpv__rc'), pc = $('.mpv__pc'), hs = $('.mpv__hs'), inn = $('.mpv__hs image'), bt = $('button'), svg = $('svg'), scan = $('.mpv__scan'), li = [...host.querySelectorAll('li')];
   let R; try { R = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true }); } catch (e) { return false; }
   build();
   const uT = { value: 0 }, uL = { value: 1 }, geo = mergeGeometries(parts), eg = mergeGeometries(lines); parts.length = lines.length = 0;
@@ -91,10 +97,26 @@ function start(host) {
   /* sizes and room names lie over the flat drawing, placed by the same camera */
   function labels() { camera(0, 0); const a = at2(20, 450), b = at2(620, 450), c = at2(650, 20), d = at2(650, 420), T = (x, y, s, k, r = 0) => { const p = at2(x, y); return `<text class="${k}" x="${p[0].toFixed(1)}" y="${p[1].toFixed(1)}"${r ? ` transform="rotate(-90 ${p[0].toFixed(1)} ${p[1].toFixed(1)})"` : ''}>${s}</text>`; }, P = q => q.map(v => v.toFixed(1)).join(' ');
     svg.innerHTML = `<path class="d" d="M${P(a)}L${P(b)}M${P([a[0], a[1] - 6])}v12M${P([b[0], b[1] - 6])}v12M${P(c)}L${P(d)}M${P([c[0] - 6, c[1]])}h12M${P([d[0] - 6, d[1]])}h12"/>` + T(320, 474, '16.00', 'n') + T(668, 222, '10.70', 'n', 1) + T(92, 172, 'ישיבות', 'r') + T(336, 266, 'עמדות עבודה', 'r') + T(562, 200, 'חדרי שקט', 'r') + T(118, 304, 'קפה', 'r') + T(396, 388, 'לאונג׳', 'r'); }
-  function size() { const nw = stage.clientWidth, nh = stage.clientHeight; if (!nw || (nw === w && nh === h)) return; w = nw; h = nh; R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); labels(); draw(T); }
-  /* the film, in seconds: drawing 0–1.6 · the line crosses 1.6–4.6 · tipping and rising 5.1–8.4 · rest */
-  const END = 8.4; let T = 0, sway = 0;
+  function size() { const nw = stage.clientWidth, nh = stage.clientHeight; if (!nw || (nw === w && nh === h)) return; w = nw; h = nh; R.setPixelRatio(Math.min(2, devicePixelRatio || 1)); R.setSize(w, h, false); const q = Math.min(2, devicePixelRatio || 1); rc.width = Math.round(w * q); rc.height = Math.round(h * q); done = -1; cam.aspect = w / h; cam.updateProjectionMatrix(); labels(); draw(T); }
+  /* the film, in seconds: drawing 0–1.6 · the line crosses 1.6–4.6 · tipping and rising 5.1–8.4 · rendering 9.2–11.2 · the picture · the headset 13–17.4 · away, and again */
+  const END = 8.4, R0 = 9.2, R1 = 11.2, H0 = 13, H1 = 17.4, OUT = 18.2, REST = 12.4; let T = 0, sway = 0;
+  /* the picture, and the order its squares are rendered in: from the middle outwards, only where there is something to see */
+  const NX = 17, NY = 12, pic = new Image(), url = f => new URL(f, import.meta.url).href; let tiles = null, bad = false, asked = false, done = -1;
+  function ask() { if (asked) return; asked = true; pic.onload = () => { const c = document.createElement('canvas'); c.width = NX * 4; c.height = NY * 4; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(pic, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data, L = [];
+      for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { let any = false; for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) if (d[((j * 4 + y) * NX * 4 + i * 4 + x) * 4 + 3] > 8) any = true; if (any) { const dx = i + .5 - NX / 2, dy = (j + .5 - NY / 2) * 1.1; L.push([Math.max(Math.abs(dx), Math.abs(dy)) * 7 + Math.atan2(dy, dx), i, j]); } }
+      tiles = L.sort((a, b) => a[0] - b[0]); done = -1; if (T > R0) draw(T); }; pic.onerror = () => { bad = true; }; pic.src = url(stage.clientWidth * (devicePixelRatio || 1) < 860 ? 'plan-real-s.webp' : 'plan-real.webp'); inn.setAttribute('href', url('plan-inside.webp')); }
+  function picture(t) {
+    const g = rc.getContext('2d'), k = tiles ? seg(t, R0, R1) : 0, n = tiles ? Math.floor(k * (tiles.length + 7)) : 0, W = rc.width, H = rc.height; if (n === done) return; done = n; g.clearRect(0, 0, W, H); if (!n) return;
+    if (k >= 1) { g.drawImage(pic, 0, 0, W, H); return; }
+    const X0 = i => Math.round(i * W / NX), Y0 = j => Math.round(j * H / NY); g.lineWidth = Math.max(1.5, W / 520); g.strokeStyle = '#F8DC55';
+    tiles.slice(0, n).forEach(([, i, j], q) => { const x = X0(i), y = Y0(j), a = X0(i + 1) - x, b = Y0(j + 1) - y;
+      if (q < n - 7) { g.drawImage(pic, i * pic.width / NX, j * pic.height / NY, pic.width / NX, pic.height / NY, x, y, a, b); return; }
+      const c = a * .28, l = g.lineWidth; g.beginPath(); [[x + l, y + l, 1, 1], [x + a - l, y + l, -1, 1], [x + l, y + b - l, 1, -1], [x + a - l, y + b - l, -1, -1]].forEach(([u, v, p, r]) => { g.moveTo(u + p * c, v); g.lineTo(u, v); g.lineTo(u, v + r * c); }); g.stroke(); });
+  }
   function draw(t) {
+    const real = !sway && tiles ? seg(t, R0, R1) : 0; picture(sway ? 0 : t); cv.style.visibility = real >= 1 ? 'hidden' : ''; pc.style.opacity = real > 0 && real < 1 ? 1 : 0; if (real > 0 && real < 1) pc.textContent = `רינדור ${Math.round(real * 100)}%`;
+    hs.classList.toggle('on', !sway && t > H0 && t < H1 && !!tiles); inn.style.transform = `translateX(${mix(-16, 16, seg(t, H0, H1)).toFixed(2)}px)`; stage.style.opacity = Math.min(looped ? seg(t, 0, .45) : 1, 1 - seg(t, OUT - .5, OUT));
+    steps(t); if (t > END + .1 && !sway && at3d) return; at3d = t >= END && !sway;
     const s = seg(t, 1.6, 4.6), k = io(seg(t, 5.1, 7.8)); uT.value = seg(t, 5.3, END); camera(k, sway * k);
     const flatK = 1 - seg(t, 5, 5.6); svg.style.opacity = flatK; lm.opacity = mix(1, .16, k); fm.opacity = flatK; arcs.visible = flatK > .01;
     /* the line travels from right to left; to its right the plan is already recognised */
@@ -103,19 +125,22 @@ function start(host) {
     const pass = (color, a, b) => { if (b <= a) return; R.setScissorTest(true); R.setScissor(a, 0, b - a, h); mesh.visible = color; paper.visible = !color; R.shadowMap.autoUpdate = color && k > 0; R.clearDepth(); R.render(scene, cam); };
     if (full) pass(true, 0, w); else if (none) pass(false, 0, w); else { pass(false, 0, X1); pass(true, X1, w); }
     const y0 = at2(320, 8)[1] / 500, y1 = at2(320, 432)[1] / 500; scan.style.left = xs * 100 + '%'; scan.style.top = y0 * 100 + '%'; scan.style.height = (y1 - y0) * 100 + '%'; scan.style.opacity = none || full ? 0 : 1;
-    const on = t < 1.6 ? 0 : t < 5.1 ? 1 : 2; li.forEach((e, i) => { e.classList.toggle('on', i <= on); if (i === on) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); });
+  }
+  let at3d = false, looped = false;
+  function steps(t) { const on = t < 1.6 ? 0 : t < 5.1 ? 1 : t < R0 || !tiles || sway ? 2 : 3; li.forEach((e, i) => { e.classList.toggle('on', i <= on); if (i === on) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); });
   }
   let seen = false, run = false, last = 0, raf = 0, drag = null;
-  function frame(now) { raf = 0; if (!seen) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (run) { T = Math.min(END, T + dt); if (T >= END) run = false; draw(T); } if (run) raf = requestAnimationFrame(frame); }
+  function frame(now) { raf = 0; if (!seen) return; const dt = Math.min(.05, (now - last) / 1000); last = now; if (run) { if (sway) { sway *= Math.exp(-dt * 7); if (Math.abs(sway) < .004) sway = 0; } else { const was = T; T += dt; if (was <= R0 && T > R0 && !tiles) T = bad ? OUT - .5 : R0; if (T >= OUT) { T = 0; looped = true; } } draw(T); } if (run) raf = requestAnimationFrame(frame); }
   const go = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
-  const play = () => { sway = 0; if (still()) { T = END; draw(T); return; } T = 0; run = true; go(); };
-  host.querySelector('button').addEventListener('click', play);
+  const set = on => { run = on; bt.innerHTML = on ? STOP : PLAY; bt.title = on ? 'עצירה' : 'הפעלה'; bt.setAttribute('aria-label', on ? 'עצירת ההדגמה' : 'הפעלת ההדגמה'); if (on) go(); };
+  const rest = () => { set(false); T = REST; draw(T); }, play = () => { ask(); if (still()) { rest(); return; } T = 0; set(true); };
+  bt.addEventListener('click', () => set(!run)); set(false);
   /* once it stands it can be turned a little by hand */
-  stage.style.touchAction = 'pan-y'; stage.addEventListener('pointerdown', e => { if (T >= END) { drag = [e.clientX, sway]; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; } }); stage.addEventListener('pointermove', e => { stage.style.cursor = drag ? 'grabbing' : T >= END ? 'grab' : ''; if (drag) { sway = Math.max(-.7, Math.min(1.2, drag[1] - (e.clientX - drag[0]) * .006)); draw(T); } }); ['pointerup', 'pointercancel'].forEach(n => stage.addEventListener(n, () => { drag = null; stage.style.cursor = ''; }));
+  stage.style.touchAction = 'pan-y'; stage.addEventListener('pointerdown', e => { if (T >= END && T < OUT - .5 && e.pointerType !== 'touch' || T >= END && T < R0) { set(false); if (!sway) T = Math.min(T, REST); drag = [e.clientX, sway]; stage.setPointerCapture(e.pointerId); stage.style.cursor = 'grabbing'; } }); stage.addEventListener('pointermove', e => { stage.style.cursor = drag ? 'grabbing' : T >= END ? 'grab' : ''; if (drag) { const d = e.clientX - drag[0]; if (!sway && Math.abs(d) < 5) return; T = END; sway = Math.max(-.7, Math.min(1.2, drag[1] - d * .006)) || .0001; draw(T); } }); ['pointerup', 'pointercancel'].forEach(n => stage.addEventListener(n, () => { drag = null; stage.style.cursor = ''; }));
   new ResizeObserver(size).observe(stage); size(); let played = false;
   new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; if (!seen) return; if (!played && e.intersectionRatio > .4) { played = true; play(); } else if (run) go(); }), { threshold: [0, .45] }).observe(stage);
-  document.addEventListener('mr-a11y', () => { if (still()) { run = false; T = END; draw(T); } });
-  host._plan = { at: t => { run = false; played = true; T = t; draw(t); }, play }; return true;
+  document.addEventListener('mr-a11y', () => { if (still()) { ask(); rest(); } });
+  host._plan = { at: t => { set(false); ask(); played = true; sway = 0; at3d = false; T = t; draw(t); }, play, get ready() { return !!tiles; }, get t() { return T; }, get run() { return run; } }; return true;
 }
 /* nothing is built until the reader comes near it */
-document.querySelectorAll('.mpv:not([data-on])').forEach(el => { el.dataset.on = '1'; new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); if (!start(el)) el.innerHTML = `<img src="${new URL('plan-3d.webp', import.meta.url).href}" alt="משרד שתוכנן בשרטוט, בתלת־ממד" style="display:block;width:100%;height:auto">`;   /* no 3D here: a picture of where it ends */ } }, { rootMargin: '500px' }).observe(el); });
+document.querySelectorAll('.mpv:not([data-on])').forEach(el => { el.dataset.on = '1'; new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { o.disconnect(); if (!start(el)) el.innerHTML = `<img src="${new URL('plan-real-s.webp', import.meta.url).href}" alt="משרד שתוכנן בשרטוט, בהדמיה מציאותית" style="display:block;width:100%;height:auto">`;   /* no 3D here: a picture of where it ends */ } }, { rootMargin: '500px' }).observe(el); });
