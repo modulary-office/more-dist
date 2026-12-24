@@ -1,6 +1,6 @@
 <!doctype html><html dir="rtl" lang="he"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>MODULARY | המנוע התלת־ממדי בדף הבית</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="./dist83/mrcfg.min.css?v=89">
+<link rel="stylesheet" href="./dist83/mrcfg.min.css?v=90">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;font-family:Heebo,system-ui,Arial,sans-serif;color:#1C1C1A;overflow:hidden}
 body{display:flex;flex-direction:column;gap:8px}
@@ -44,6 +44,6 @@ const swatches = async () => { const t = ++turn; let g = null; for (let i = 0; i
 P.forEach(p => { const b = document.createElement('button'); b.type = 'button'; b.dataset.p = p[0]; b.textContent = p[1]; b.onclick = async () => { if (cur === p || !window.MRCFG) return; cur = p; if (p[0] === 'counter') m.dataset.init = INIT; else delete m.dataset.init; sw.innerHTML = ''; mark(); say('home3d_product', { product: p[0] }); await window.MRCFG.load(p[0]); swatches(); }; tabs.append(b); }); mark();
 const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'גררו כדי לסובב'; m.append(hint);
 let used = false; m.addEventListener('pointerdown', () => { hint.classList.add('off'); if (!used) { used = true; say('home3d_turn', {}); } }); go.addEventListener('click', () => { link(); say('home3d_build', { product: cur[0] }); });
-const start = async () => { await import('./dist83/mrcfg.min.js?v=89'); await swatches(); m.append(hint); };
+const start = async () => { await import('./dist83/mrcfg.min.js?v=90'); await swatches(); m.append(hint); };
 const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '300px' }); io.observe(m);
 </script></body></html>

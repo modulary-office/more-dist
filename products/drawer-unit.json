@@ -250,10 +250,20 @@
           ]
         },
         {
-          "type": "toggle",
+          "type": "seg",
           "key": "softclose",
-          "title": "טריקה שקטה",
-          "sub": "לכל מגירה"
+          "bool": true,
+          "label": "מסילות למגירות",
+          "options": [
+            {
+              "v": false,
+              "label": "מסילות רגילות"
+            },
+            {
+              "v": true,
+              "label": "טריקה שקטה"
+            }
+          ]
         }
       ]
     }

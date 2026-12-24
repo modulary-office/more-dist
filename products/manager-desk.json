@@ -1400,10 +1400,20 @@
           ]
         },
         {
-          "type": "toggle",
+          "type": "seg",
           "key": "softclose",
-          "title": "טריקה שקטה",
-          "sub": "למגירות השלוחה, תוספת",
+          "bool": true,
+          "label": "מסילות למגירות השלוחה",
+          "options": [
+            {
+              "v": false,
+              "label": "מסילות רגילות"
+            },
+            {
+              "v": true,
+              "label": "טריקה שקטה"
+            }
+          ],
           "showWhen": {
             "ret": [
               "right",
