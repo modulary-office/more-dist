@@ -241,10 +241,15 @@
               "label": "אקספנדד"
             },
             {
+              "v": "panel",
+              "label": "תואם מדף"
+            },
+            {
               "v": "bars",
               "label": "פסי מתכת"
             }
-          ]
+          ],
+          "layout": "wrap"
         },
         {
           "type": "seg",
@@ -264,6 +269,7 @@
             "back": [
               "mesh",
               "exp",
+              "panel",
               "bars"
             ]
           }
