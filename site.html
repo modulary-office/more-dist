@@ -15,7 +15,7 @@ const q = new URLSearchParams(location.search); if (!q.get('vr')) { q.set('vr', 
 const m = document.createElement('div'); m.id = 'mplan-mount'; document.body.appendChild(m);
 /* the opening screen first; the planner and its 3D only once the opening picture is on screen (or after 1.5 s at the latest), so the first view is not held up by them */
 const hero = new Promise(r => { addEventListener('mhome-hero', r, { once: true }); setTimeout(r, 1500); });
-await import('./dist-vr/home78.js?v=78'); import('./dist-vr/home54.js?v=54').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner83.js?v=92');
+await import('./dist-vr/home78.js?v=78'); import('./dist-vr/home54.js?v=54').catch(()=>{}).then(()=>import('./dist-vr/watch61.js?v=61')).catch(()=>{}); await hero; await import('./dist-vr/planner83.js?v=93');
 </script>
 <!-- site page (22.12.2026): the public page of the planner and the walking tour. Counting of use and the opening film live here, not in the engine. The headset tour is not offered on this page. -->
 <style>

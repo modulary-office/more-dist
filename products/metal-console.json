@@ -237,6 +237,10 @@
               "label": "רשת"
             },
             {
+              "v": "exp",
+              "label": "אקספנדד"
+            },
+            {
               "v": "bars",
               "label": "פסי מתכת"
             }
@@ -259,6 +263,7 @@
           "showWhen": {
             "back": [
               "mesh",
+              "exp",
               "bars"
             ]
           }
