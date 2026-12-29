@@ -1,9 +1,10 @@
 /* MODULARY / MORE – "בונים בתלת־ממד": one page, every configurator product.
    Loads the shared MORE configurator engine (pinned commit) and swaps products with ?p=<id>.
    #mb3d data attributes: data-quote (contact URL), data-brand (title suffix), data-prices="on" to show list prices. */
-const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@6c74f90d8d5b462ca602c0d0cfb5a5b6c8c34790/dist83/';
+const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@7d13f98de7187e012901eb224d1f772d1af451b0/dist84/';
 const GROUPS = [
   ['שולחנות', [['office-desk', 'שולחן עבודה'], ['manager-desk', 'שולחן מנהל'], ['desk-frame', 'שלד לשולחן'], ['meeting-table', 'שולחן ישיבות']]],
+  ['מערכות מנהל', [['boston', 'מערכת בוסטון'], ['exec-shari', 'מערכת שרי'], ['exec-matrix', 'מערכת מטריקס'], ['exec-stone', 'מערכת מטריקס סטון'], ['exec-or', 'מערכת אור'], ['exec-houston', 'מערכת יוסטון'], ['exec-gordos', 'מערכת גורדוס'], ['exec-spider', 'מערכת ספיידר'], ['exec-pro', 'מערכת פרו'], ['exec-yael', 'מערכת יעל'], ['exec-modul', 'מערכת מודול'], ['exec-senior', 'מערכת סניור'], ['exec-reef', 'מערכת ריף'], ['exec-woody', 'מערכת וודי'], ['exec-maayan', 'מערכת מעיין'], ['exec-friedman', 'מערכת פרידמן'], ['exec-square', 'מערכת סקוור'], ['exec-line', 'מערכת ליין'], ['exec-vector', 'מערכת וקטור']]],
   ['עמדות עבודה', [['bench-desk', 'עמדות משותפות'], ['duo-bench', 'Duo Bench עם מחיצות']]],
   ['חדרי שקט', [['quiet-pod', 'חדר שקט אקוסטי']]],
   ['מחיצות Open Space', [['partition-thin', 'מחיצה דקה'], ['partition-thick', 'מחיצה עבה'], ['partition-frameless', 'מחיצה פריימלס'], ['partition-mobile', 'מחיצה ניידת']]],
@@ -60,7 +61,7 @@ if (host) {
   /* pictures from a fixed version of this branch: the CDN stops serving new files once the branch is over 50 MB */
   /* a product added after that version keeps its picture with the engine, which the CDN serves */
   const PIC2 = { 'logo-sign': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/products/thumbs/logo-sign.webp', 'cabinet-custom': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@a11d0fed443736fc1942e504982193647407e9ec/products/thumbs/cabinet-custom.webp' };
-  const pimg = pid => PIC2[pid] || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/modulary/thumbs/' + pid + '.webp';
+  const pimg = pid => PIC2[pid] || (/^(boston$|exec-)/.test(pid) && ENGINE + '../products/thumbs/' + pid + '.webp') || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/modulary/thumbs/' + pid + '.webp';
   const cards = ps => `<div class="mb3d-cards">${ps.map(([pid, he]) => `<a class="mb3d-card" data-pid="${pid}" href="?p=${pid}#mb3d-build"${pid === id && !desk ? ' aria-current="page"' : ''}><img src="${pimg(pid)}" alt="${he}" width="480" height="360" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div>`;
   const CATPAGE = BRAND === 'מודולרי' && !want.length ? { 'שולחנות': '/שולחנות/', 'עמדות עבודה': '/open-space/', 'מחיצות Open Space': '/open-space/', 'ארונות ואחסון': '/פתרונות-אחסון/', 'קונסולות וספריות מתכת': '/פתרונות-אחסון/', 'דלפקים': '/נגרות-אמן/', 'מטבחים': '/נגרות-אמן/', 'ספות וישיבה': '/המתנה-ואירוח/', 'כורסאות': '/המתנה-ואירוח/', 'הדומים': '/המתנה-ואירוח/' } : {};
   const CATNAME = { 'דלפקים': 'נגרות אמן', 'מטבחים': 'נגרות אמן' };
@@ -74,6 +75,7 @@ if (host) {
   const ICONS = {
     'שילוט': '<rect x="6" y="12" width="36" height="20" rx="4" fill="#F8DC55"/><path d="M14 27V17l5 6 5-6v10M29 17v10h6M24 32v8M16 40h16"/>',
     'שולחנות': '<rect x="6" y="14" width="36" height="6" fill="#F8DC55"/><path d="M10 20v20M38 20v20"/>',
+    'מערכות מנהל': '<rect x="6" y="11" width="36" height="5" fill="#F8DC55"/><path d="M38 16v24h4V16M6 24h20v11H6zM16 24v11M10 16v8M10 35v5h12v-5"/>',
     'חדרי שקט': '<rect x="12" y="6" width="24" height="36" rx="3"/><rect x="16" y="10" width="11" height="28" fill="#F8DC55"/><path d="M27 10v28M30 24h3"/>',
     'עמדות עבודה': '<rect x="21" y="8" width="6" height="18" fill="#F8DC55"/><path d="M4 22h40M8 22v18M40 22v18M24 26v14"/>',
     'מחיצות Open Space': '<rect x="8" y="10" width="14" height="26" fill="#F8DC55"/><rect x="8" y="10" width="32" height="26"/><path d="M22 10v26M12 36v4M36 36v4"/>',
@@ -99,7 +101,7 @@ if (host) {
     `<button type="button" role="tab" id="mb3d-t${i}" aria-controls="mb3d-p${i}" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}">${svg(ICONS[g] || '')}<span>${g}</span><small>${lookMode && ps.some(p => p[0] === 'counter') ? LOOKS.length + ps.length - 1 : ps.length}</small></button>`).join('')}</div>
     ${GROUPS.map(([g, ps], i) => `<div class="mb3d-g mb3d-gd" role="tabpanel" id="mb3d-p${i}" aria-labelledby="mb3d-t${i}"${i === cur ? '' : ' hidden'}>${panel(g, ps)}</div>`).join('')}</nav>
     <div id="mb3d-build"></div>
-    <div id="mrcfg-mount" data-ui="tabs" data-rev="1890" data-product="${id}" data-quote="${QUOTE}"${desk ? ` data-name="${name}" data-lock='{"frame":"${desk[0]}"}' data-init='{"decor":"${desk[2]}","fcolor":"${desk[3]}"}'` : look ? ` data-name="${name}" data-lock='{"look":"${look[0]}"}'` : ''}></div>
+    <div id="mrcfg-mount" data-ui="tabs" data-rev="1900" data-product="${id}" data-quote="${QUOTE}"${desk ? ` data-name="${name}" data-lock='{"frame":"${desk[0]}"}' data-init='{"decor":"${desk[2]}","fcolor":"${desk[3]}"}'` : look ? ` data-name="${name}" data-lock='{"look":"${look[0]}"}'` : ''}></div>
     <p class="mb3d-note">המידות, הגימורים והגוונים במסך להמחשה. אחרי שבניתם, שלחו לנו את התצורה ונחזור עם הצעת מחיר מדויקת.</p>`;
   const tabs = [...host.querySelectorAll('.mb3d-tabs [role="tab"]')];
   const pick = (i, focus) => { tabs.forEach((t, j) => { const on = j === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; host.querySelector('#mb3d-p' + j).hidden = !on; }); if (focus) tabs[i].focus(); tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
