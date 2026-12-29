@@ -1,7 +1,7 @@
 /* MODULARY / MORE – "בונים בתלת־ממד": one page, every configurator product.
    Loads the shared MORE configurator engine (pinned commit) and swaps products with ?p=<id>.
    #mb3d data attributes: data-quote (contact URL), data-brand (title suffix), data-prices="on" to show list prices. */
-const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@7d13f98de7187e012901eb224d1f772d1af451b0/dist84/';
+const ENGINE = 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@7574a858d55a746b31cbd430384754b9c9f4c2c0/dist84/';
 const GROUPS = [
   ['שולחנות', [['office-desk', 'שולחן עבודה'], ['manager-desk', 'שולחן מנהל'], ['desk-frame', 'שלד לשולחן'], ['meeting-table', 'שולחן ישיבות']]],
   ['מערכות מנהל', [['boston', 'מערכת בוסטון'], ['exec-shari', 'מערכת שרי'], ['exec-matrix', 'מערכת מטריקס'], ['exec-stone', 'מערכת מטריקס סטון'], ['exec-or', 'מערכת אור'], ['exec-houston', 'מערכת יוסטון'], ['exec-gordos', 'מערכת גורדוס'], ['exec-spider', 'מערכת ספיידר'], ['exec-pro', 'מערכת פרו'], ['exec-yael', 'מערכת יעל'], ['exec-modul', 'מערכת מודול'], ['exec-senior', 'מערכת סניור'], ['exec-reef', 'מערכת ריף'], ['exec-woody', 'מערכת וודי'], ['exec-maayan', 'מערכת מעיין'], ['exec-friedman', 'מערכת פרידמן'], ['exec-square', 'מערכת סקוור'], ['exec-line', 'מערכת ליין'], ['exec-vector', 'מערכת וקטור']]],
@@ -39,6 +39,10 @@ const FILMS = {
   'כורסאות': ['seating', 'ספות וכורסאות: מחליפים דגם, בד וצבע.'],
   'הדומים': ['seating', 'ספות וכורסאות: מחליפים דגם, בד וצבע.']
 };
+/* products without a card for now; a direct link (?p=) still opens them */
+const HIDDEN = ['desk-frame'];
+/* a card that leads to another category: in the group's cards, before the product named, with that category's product as its picture */
+const DOORS = { 'שולחנות': { to: 'מערכות מנהל', pic: 'exec-friedman', before: 'meeting-table' } };
 const host = document.getElementById('mb3d');
 if (host) {
   /* on a category page only the groups that belong there are offered: data-groups="name,name", data-default="product id",
@@ -61,16 +65,18 @@ if (host) {
   /* pictures from a fixed version of this branch: the CDN stops serving new files once the branch is over 50 MB */
   /* a product added after that version keeps its picture with the engine, which the CDN serves */
   const PIC2 = { 'logo-sign': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/products/thumbs/logo-sign.webp', 'cabinet-custom': 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@a11d0fed443736fc1942e504982193647407e9ec/products/thumbs/cabinet-custom.webp' };
-  const pimg = pid => PIC2[pid] || (/^(boston$|exec-)/.test(pid) && ENGINE + '../products/thumbs/' + pid + '.webp') || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/modulary/thumbs/' + pid + '.webp';
-  const cards = ps => `<div class="mb3d-cards">${ps.map(([pid, he]) => `<a class="mb3d-card" data-pid="${pid}" href="?p=${pid}#mb3d-build"${pid === id && !desk ? ' aria-current="page"' : ''}><img src="${pimg(pid)}" alt="${he}" width="480" height="360" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div>`;
+  const pimg = pid => PIC2[pid] || (/^(boston$|exec-|office-desk$|manager-desk$)/.test(pid) && ENGINE + '../products/thumbs/' + pid + '.webp') || 'https://cdn.jsdelivr.net/gh/modulary-office/more-dist@cfc5e313691cd4e6a0d9b96e2b4173c93304d204/modulary/thumbs/' + pid + '.webp';
+  const door = g => { const d = DOORS[g]; return d && GROUPS.some(x => x[0] === d.to && x[1].some(p => p[0] === d.pic)) ? d : null; };
+  const doorCard = d => `<a class="mb3d-card" data-go="${d.to}" data-open="${d.pic}" href="?p=${d.pic}#mb3d-build"><img src="${pimg(d.pic)}" alt="" width="480" height="360" loading="lazy" decoding="async"><span>${d.to}</span></a>`;
+  const cards = (ps, d) => `<div class="mb3d-cards">${ps.filter(p => !HIDDEN.includes(p[0])).map(([pid, he]) => `${d && d.before === pid ? doorCard(d) : ''}<a class="mb3d-card" data-pid="${pid}" href="?p=${pid}#mb3d-build"${pid === id && !desk ? ' aria-current="page"' : ''}><img src="${pimg(pid)}" alt="${he}" width="480" height="360" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div>`;
   const CATPAGE = BRAND === 'מודולרי' && !want.length ? { 'שולחנות': '/שולחנות/', 'עמדות עבודה': '/open-space/', 'מחיצות Open Space': '/open-space/', 'ארונות ואחסון': '/פתרונות-אחסון/', 'קונסולות וספריות מתכת': '/פתרונות-אחסון/', 'דלפקים': '/נגרות-אמן/', 'מטבחים': '/נגרות-אמן/', 'ספות וישיבה': '/המתנה-ואירוח/', 'כורסאות': '/המתנה-ואירוח/', 'הדומים': '/המתנה-ואירוח/' } : {};
   const CATNAME = { 'דלפקים': 'נגרות אמן', 'מטבחים': 'נגרות אמן' };
   const more = g => CATPAGE[g] ? `<a class="mb3d-all" href="${CATPAGE[g]}">לעמוד ${CATNAME[g] || g} המלא <span aria-hidden="true">←</span></a>` : '';
   const panel = (g, ps) => (deskMode && g === 'שולחנות'
-    ? `<div class="mb3d-desks">${DESKS.map(([f, he]) => `<a class="mb3d-desk" href="?p=office-desk&desk=${f}#mb3d-build"${desk && desk[0] === f ? ' aria-current="page"' : ''}><img src="${img(f)}" alt="שולחן ${he}" width="748" height="592" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div><div class="mb3d-more">${cards(ps.filter(p => p[0] !== 'office-desk'))}</div>`
+    ? `<div class="mb3d-desks">${DESKS.map(([f, he]) => `<a class="mb3d-desk" href="?p=office-desk&desk=${f}#mb3d-build"${desk && desk[0] === f ? ' aria-current="page"' : ''}><img src="${img(f)}" alt="שולחן ${he}" width="748" height="592" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div><div class="mb3d-more">${cards(ps.filter(p => p[0] !== 'office-desk'), door(g))}</div>`
     : lookMode && ps.some(p => p[0] === 'counter')
     ? `<div class="mb3d-desks">${LOOKS.map(([l, he]) => `<a class="mb3d-desk" href="?p=counter&look=${l}#mb3d-build"${look && look[0] === l ? ' aria-current="page"' : ''}><img src="${ENGINE}../products/pics/counter/${l}.webp" alt="דלפק קבלה ${he}" width="480" height="360" loading="lazy" decoding="async"><span>${he}</span></a>`).join('')}</div>${ps.length > 1 ? `<div class="mb3d-more">${cards(ps.filter(p => p[0] !== 'counter'))}</div>` : ''}`
-    : cards(ps)) + more(g);
+    : cards(ps, door(g))) + more(g);
   const svg = b => `<svg viewBox="0 0 48 48" fill="none" stroke="#1C1C1A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
   const ICONS = {
     'שילוט': '<rect x="6" y="12" width="36" height="20" rx="4" fill="#F8DC55"/><path d="M14 27V17l5 6 5-6v10M29 17v10h6M24 32v8M16 40h16"/>',
@@ -98,10 +104,10 @@ if (host) {
       + '#mb3d .mb3d-tabs button[aria-selected="true"]{border-color:#F8DC55;background:#FBF3C8;box-shadow:inset 0 -3px 0 #F8DC55}}';
     document.head.appendChild(st); }
   host.innerHTML = `<nav class="mb3d-nav" aria-label="בחירת מוצר"><div class="mb3d-tabs" role="tablist" aria-label="קטגוריות" style="--mb3d-n:${ncol}">${GROUPS.map(([g, ps], i) =>
-    `<button type="button" role="tab" id="mb3d-t${i}" aria-controls="mb3d-p${i}" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}">${svg(ICONS[g] || '')}<span>${g}</span><small>${lookMode && ps.some(p => p[0] === 'counter') ? LOOKS.length + ps.length - 1 : ps.length}</small></button>`).join('')}</div>
+    `<button type="button" role="tab" id="mb3d-t${i}" aria-controls="mb3d-p${i}" aria-selected="${i === cur}" tabindex="${i === cur ? 0 : -1}">${svg(ICONS[g] || '')}<span>${g}</span><small>${lookMode && ps.some(p => p[0] === 'counter') ? LOOKS.length + ps.length - 1 : ps.filter(p => !HIDDEN.includes(p[0])).length}</small></button>`).join('')}</div>
     ${GROUPS.map(([g, ps], i) => `<div class="mb3d-g mb3d-gd" role="tabpanel" id="mb3d-p${i}" aria-labelledby="mb3d-t${i}"${i === cur ? '' : ' hidden'}>${panel(g, ps)}</div>`).join('')}</nav>
     <div id="mb3d-build"></div>
-    <div id="mrcfg-mount" data-ui="tabs" data-rev="1900" data-product="${id}" data-quote="${QUOTE}"${desk ? ` data-name="${name}" data-lock='{"frame":"${desk[0]}"}' data-init='{"decor":"${desk[2]}","fcolor":"${desk[3]}"}'` : look ? ` data-name="${name}" data-lock='{"look":"${look[0]}"}'` : ''}></div>
+    <div id="mrcfg-mount" data-ui="tabs" data-rev="1901" data-product="${id}" data-quote="${QUOTE}"${desk ? ` data-name="${name}" data-lock='{"frame":"${desk[0]}"}' data-init='{"decor":"${desk[2]}","fcolor":"${desk[3]}"}'` : look ? ` data-name="${name}" data-lock='{"look":"${look[0]}"}'` : ''}></div>
     <p class="mb3d-note">המידות, הגימורים והגוונים במסך להמחשה. אחרי שבניתם, שלחו לנו את התצורה ונחזור עם הצעת מחיר מדויקת.</p>`;
   const tabs = [...host.querySelectorAll('.mb3d-tabs [role="tab"]')];
   const pick = (i, focus) => { tabs.forEach((t, j) => { const on = j === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; host.querySelector('#mb3d-p' + j).hidden = !on; }); if (focus) tabs[i].focus(); tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' }); };
@@ -130,7 +136,9 @@ if (host) {
     window.MRCFG.load(pid);
     if (scroll) { const b = document.getElementById('mb3d-build'); if (b) b.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
     return true; };
-  host.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.mb3d-card'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; if (show(a.dataset.pid, true)) e.preventDefault(); });
+  host.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a.mb3d-card'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+    if (a.dataset.go) { const i = GROUPS.findIndex(g => g[0] === a.dataset.go); if (i < 0 || !show(a.dataset.open, false)) return; e.preventDefault(); pick(i, true); const nv = host.querySelector('.mb3d-nav'); nv.style.scrollMarginTop = '100px'; nv.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); return; }
+    if (show(a.dataset.pid, true)) e.preventDefault(); });
   tabs.forEach((t, i) => { t.addEventListener('click', () => { pick(i);
       /* on the full builder page a category opens its first product straight away, and the cards come into view */
       if (!want.length) { const ps = GROUPS[i][1]; if (!ps.some(p => p[0] === curId)) show(ps[0][0], false);
