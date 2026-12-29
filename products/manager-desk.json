@@ -122,14 +122,14 @@
     "ret": "credenza"
   },
   "defaults": {
-    "frame": "barcelona",
+    "frame": "lotus",
     "layout": "single",
     "n": 2,
     "w": 180,
     "d": 80,
     "top": "b24",
     "decor": "m8200",
-    "fcolor": "9016",
+    "fcolor": "9005",
     "motor": "single",
     "holes": true,
     "tray": false,
